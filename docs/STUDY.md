@@ -56,8 +56,8 @@ The models got different jobs, so these tables **do not rank them**.
 | family-space | 25/26 | 7/26 | 25/26 on old commit | The sharing rule was deliberately changed (documented Dec 24); old endpoint removed. The Christmas build has no internet permission |
 | channel-v2 | never run | 0 pass, 55 errors | none | Test adapter was never connected to the code. Measures nothing yet |
 | hide-v1-tonight | never run | crashed | none | Runner config file is empty |
-| games-v2 | 100/110, fail | pending | pending | |
-| ammerland-v1 | never run | pending | pending | |
+| games-v2 | 100/110, fail | no result | none | Timed out at 15 min; an uncapped rerun stalled and was stopped at 25 min |
+| ammerland-v1 | never run | timed out at 15 min | none | Not rerun. No result |
 | hide-v1 | never run | timed out at 15 min | none | No result |
 
 The builders' own tests passed (570 of 570). Those were written by the builders, so they aren't independent evidence.
