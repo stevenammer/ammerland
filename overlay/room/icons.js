@@ -1,0 +1,9 @@
+const O = 'stroke="#3a1d63" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"', S = (b) => `<svg viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`, STAR = 'm24 4 6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z';
+export const R = {
+  tidy: S(`<path d="M31 4 21 24" ${O} stroke-width="6"/><path d="m12 22 18 9-4 13c-9 1-17-3-21-8 4-3 6-8 7-14z" fill="#ffd329" ${O}/><path d="m12 22 18 9-2 6-19-9z" fill="#ff6fa8" ${O}/><path d="m38 26 2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#4fb3ff"/>`),
+  decorate: S(`<path d="M8 22v-7a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v7" fill="#c9b3ff" ${O}/><path d="M4 24a4 4 0 0 1 8 0v5h24v-5a4 4 0 0 1 8 0v13H4z" fill="#a077ff" ${O}/><path d="M12 22h24v7H12z" fill="#ffd329" ${O}/><path d="M9 37v5m30-5v5" ${O}/>`),
+  stickers: S(`<path d="${STAR}" fill="#ffd329" ${O}/><path d="M18 24q6 7 12 0" fill="none" ${O}/><circle cx="19" cy="20" r="1.800" fill="#3a1d63"/><circle cx="29" cy="20" r="1.800" fill="#3a1d63"/>`), star: S(`<path d="${STAR}" fill="#ffb01f" ${O}/>`),
+  turn: S('<path d="M38 18A16 16 0 1 0 40 27" fill="none" stroke="#2a8df0" stroke-width="6" stroke-linecap="round"/><path d="M41 7v13H28z" fill="#2a8df0"/>'), undo: S('<path d="M12 18h17a10 10 0 0 1 0 21H17" fill="none" stroke="#3a1d63" stroke-width="5.500" stroke-linecap="round"/><path d="M18 7 6 18l12 11z" fill="#3a1d63"/>'),
+  tint: S(`<path d="M24 5C11 5 4 14 4 24s8 19 18 19c5 0 4-4 3-6-2-4 1-7 5-7h6c5 0 8-3 8-8C44 12 35 5 24 5z" fill="#fff" ${O}/><circle cx="14" cy="20" r="4" fill="#ff5f8f"/><circle cx="23" cy="13" r="4" fill="#ffc53d"/><circle cx="33" cy="17" r="4" fill="#4fb3ff"/><circle cx="13" cy="30" r="4" fill="#5fd08a"/>`),
+  away: S(`<path d="M7 20h34l-3 22H10z" fill="#e6ad66" ${O}/><path d="M4 13h40v8H4z" fill="#f6cf90" ${O}/><path d="M24 2v13m-6-6 6 7 6-7" fill="none" stroke="#ec4256" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`),
+};

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Story Maker</title>
+<link rel="stylesheet" href="/reading/book.css">
+<link rel="stylesheet" href="maker.css">
+<link rel="stylesheet" href="book-quiz.css">
+</head>
+<body>
+<div class="screen" id="home">
+  <header class="bar"><a class="btn" id="homeBtn" href="/index.html">&#127968; Home</a><h1>My Books</h1><a class="btn" href="/reading/stories.html">&#128218; Stories</a></header>
+  <main class="shelves">
+    <div class="start"><button type="button" class="btn gold" id="newBookBtn">&#9998; Make a new book</button></div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div class="shelf" id="shelf"></div>
+    <p class="empty-note" id="shelfEmpty">Your books will stand on this shelf.</p>
+  </main>
+</div>
+<script>window.bookFinished=function(k){try{window.KidRewards&&window.KidRewards.done('story','publish',{key:k})}catch(e){}};
+window.ownQuizPassed=function(){try{window.KidRewards&&window.KidRewards.done('reading','quiz',{key:'my-own-books'})}catch(e){}};</script>
+<script src="/reading/pictures.js"></script>
+<script src="/reading/legacy-art.js"></script>
+<script src="/reading/storybook.js"></script>
+<script src="store.js"></script>
+<script src="words.js"></script>
+<script src="paint.js"></script>
+<script src="stickers.js"></script>
+<script src="/reading/quiz-maker.js"></script>
+<script src="book-quiz.js"></script>
+<script src="maker.js"></script>
+</body>
+</html>

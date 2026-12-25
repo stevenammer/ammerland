@@ -1,0 +1,174 @@
+
+
+:root {
+  color-scheme: light;
+
+  
+  --ink: #29233b;
+  --ink-soft: #6b5f8a;
+  --purple: #7350ff;
+  --purple-deep: #38245c;
+  --pink: #ff5f9f;
+  --yellow: #ffd329;
+  --blue: #31b9ff;
+  --teal: #22c9c9;
+  --green: #45bf76;
+  --red: #ff4b5b;
+  --card: #fffdf8;
+  --paper: #fff;
+
+  --shadow-color: rgba(57, 35, 98, 0.18);
+  --radius-lg: 23px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Comic Sans MS", sans-serif;
+
+  
+  --page-bg:
+    radial-gradient(circle at 10% 10%, #fff17c 0 5%, transparent 6%),
+    radial-gradient(circle at 92% 19%, #ff85bb 0 8%, transparent 9%),
+    linear-gradient(135deg, #9ce9ff, #c2b3ff 48%, #ff9dca);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-ok: 0; }
+}
+
+* { box-sizing: border-box; }
+
+body.kid-bg {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--page-bg);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kid-shell {
+  max-width: 640px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 14px 14px 48px;
+}
+
+
+.kid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 7px 0 var(--shadow-color);
+  margin-bottom: 14px;
+}
+.kid-header h1 {
+  margin: 0;
+  font-size: clamp(19px, 4.6vw, 25px);
+  letter-spacing: -0.4px;
+  color: var(--purple-deep);
+}
+.kid-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 3px solid var(--purple-deep);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--purple-deep);
+  font-weight: 900;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.kid-back:active { transform: translateY(2px); }
+
+
+.kid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 3px solid var(--purple-deep);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--purple-deep);
+  font: inherit;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--shadow-color);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.kid-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--shadow-color);
+}
+.kid-btn.primary { background: var(--purple); color: #fff; border-color: var(--purple-deep); }
+.kid-btn.go { background: var(--green); color: #fff; border-color: #1f6b3f; }
+.kid-btn.fun { background: var(--pink); color: #fff; border-color: #a82a5c; }
+
+.kid-card {
+  background: var(--card);
+  border: 3px solid #f0e2cc;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 0 rgba(45, 32, 67, 0.12);
+}
+
+
+.kid-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+.kid-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 118px;
+  padding: 16px 10px;
+  border: 3px solid #fff;
+  border-radius: var(--radius-md);
+  background: var(--tile-bg, #fff);
+  box-shadow: 0 6px 0 var(--shadow-color);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.kid-tile:active {
+  transform: translateY(4px) scale(0.99);
+  box-shadow: 0 2px 0 var(--shadow-color);
+}
+.kid-tile .emoji { font-size: 34px; line-height: 1; }
+
+
+@keyframes kid-pop {
+  0% { transform: scale(0.5) rotate(-6deg); opacity: 0; }
+  60% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.kid-celebrate { animation: kid-pop 0.5s cubic-bezier(.2,.9,.3,1.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kid-celebrate, .kid-tile, .kid-btn, .kid-back {
+    animation: none !important;
+    transition: none !important;
+  }
+}

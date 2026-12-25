@@ -1,0 +1,9 @@
+#channel{margin-top:32px;border-top:3px solid #ccc;padding-top:8px}
+#channel article{border:2px solid #ccc;border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+#channel article p{margin:4px 0}
+#channel .words{white-space:pre-wrap}
+#channel .yes{background:#17683a;color:#fff;border:0;border-radius:8px}
+#channel .stop{background:#9b1c1c;color:#fff;border:0;border-radius:8px}
+#channel .status{font-weight:700}#channel .status:empty{display:none}
+#channel .code{background:#fff6cc;border-radius:10px;padding:10px;margin-bottom:10px}#channel .code b{display:block;font-size:19px}#channel .code .big{font:800 26px/1.5 ui-monospace,monospace;letter-spacing:1px}
+#channel summary{min-height:48px;padding:12px 0;font-weight:700}

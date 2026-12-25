@@ -1,0 +1,80 @@
+{
+  "title": "The Robot Club Rounds Up",
+  "sourceType": "original",
+  "kind": "fiction",
+  "textDifficulty": "Short adventure using three-digit numbers and a number-line idea; describes text demand, not a reader’s ability.",
+  "storyProblem": "The club needs to estimate how many tiles are in a delivery before choosing a shelf.",
+  "theme": "An estimate can help you make a quick plan, then you can check the exact number.",
+  "sections": [
+    "The Robot Club’s tile delivery arrived in a tall box. A label said 368 tiles. The club had to choose a shelf before the maker room closed.\n\n“Let’s round to the nearest hundred,” said Kit. The robots drew a number line from 300 to 400. They marked 350 in the middle.\n\n368 is past 350, so it is closer to 400 than 300.",
+    "“We should also round to the nearest ten,” said Beep. They marked 360 and 370 on a smaller number line. The halfway point is 365. Since 368 is past 365, it is closer to 370.\n\nThe estimate of about 400 tiles helped the club pick a wide shelf. Then the robots counted the tiles in rows of ten. There were exactly 368 tiles.",
+    "The shelf was wide enough. Kit wrote two notes: “About 400” for the quick shelf plan, and “368 exactly” for the inventory.\n\nBeep added a sign: “An estimate is close. It is not the exact count.” The robots stacked the tiles carefully. They saved the number line for the next delivery, which might arrive in a box shaped like a rocket."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "How many tiles does the label say arrived?",
+        "choices": [
+          "400",
+          "368",
+          "365"
+        ],
+        "answer": 1,
+        "evidenceQuote": "A label said 368 tiles."
+      },
+      {
+        "q": "What number is in the middle of the number line from 300 to 400?",
+        "choices": [
+          "360",
+          "365",
+          "350"
+        ],
+        "answer": 2,
+        "evidenceQuote": "They marked 350 in the middle."
+      },
+      {
+        "q": "When rounding 368 to the nearest hundred, which number is it closer to?",
+        "choices": [
+          "400",
+          "300",
+          "350"
+        ],
+        "answer": 0,
+        "evidenceQuote": "it is closer to 400 than 300."
+      },
+      {
+        "q": "What is the halfway point between 360 and 370?",
+        "choices": [
+          "350",
+          "368",
+          "365"
+        ],
+        "answer": 2,
+        "evidenceQuote": "The halfway point is 365."
+      },
+      {
+        "q": "What exact count did the robots find?",
+        "choices": [
+          "400",
+          "368",
+          "370"
+        ],
+        "answer": 1,
+        "evidenceQuote": "There were exactly 368 tiles."
+      },
+      {
+        "q": "How does the estimate help the club?",
+        "choices": [
+          "It helps them pick a wide shelf",
+          "It tells them the exact count",
+          "It makes the box lighter"
+        ],
+        "answer": 0,
+        "evidenceQuote": "The estimate of about 400 tiles helped the club pick a wide shelf."
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "rounding-robot-club.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}

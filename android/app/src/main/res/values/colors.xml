@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="effort_surface">#0C0C0B</color>
+    <color name="effort_mark">#ECE6D6</color>
+    <color name="effort_splash">#1A1140</color>
+</resources>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/shared/saves.js"></script>
+<script src="/shared/parent-logic.js"></script>
+<script src="/shared/parent.js"></script>
+<script src="/shared/voice-player.js"></script>
+<script src="/shared/names.js"></script>
+<script src="/shared/art.js"></script>
+<script src="/shared/party.js"></script>
+<script src="/shared/wow.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read along</title>
+<link rel="stylesheet" href="read-along.css">
+<style>
+  :root { color-scheme: light; --bg:#fff6ea; --card:#fffdf9; --ink:#2b2148; --muted:#746d88; --border:#f1e3ce;
+    --primary:#b83f32; --primary-dark:#8e2f25; --secondary:#177e76; --secondary-dark:#10645e; --yellow:#ffc93c; --purple:#6546a2; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:600 17px/1.55 "Nunito",system-ui,sans-serif; }
+  button, a { font:inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+  .shell { width:min(100%,820px); margin:0 auto; padding:12px 12px 196px; }
+  .topbar { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+  .close-reader { flex:none; display:inline-flex; align-items:center; border:2px solid var(--border); border-radius:99px; padding:8px 12px;
+    color:var(--primary-dark); background:#fff; text-decoration:none; font:800 14px/1 "Baloo 2",sans-serif; }
+  .owl { flex:none; filter:drop-shadow(0 2px 3px rgba(43,33,72,.15)); }
+  .title-wrap { min-width:0; flex:1; }
+  .restart-book { flex:none; border:2px solid var(--secondary); border-radius:99px; padding:7px 10px; color:var(--secondary-dark); background:#fff; font:800 12px/1 "Baloo 2",sans-serif; cursor:pointer; }
+  h1 { margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:800 clamp(21px,5vw,30px)/1.05 "Baloo 2",sans-serif; }
+  .subtitle { margin:2px 0 0; color:var(--muted); font-size:12px; font-weight:800; }
+  .panel { border:2px solid var(--border); border-radius:18px; background:var(--card); box-shadow:0 2px 0 var(--border); }
+  .modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px; }
+  .toggle { display:flex; align-items:center; gap:7px; min-height:44px; padding:8px 10px; border-radius:13px; background:#fffaf3; font:800 14px/1.15 "Baloo 2",sans-serif; }
+  .toggle input { width:20px; height:20px; flex:none; accent-color:var(--secondary); }
+  .voice-button { grid-column:1/-1; border:0; border-radius:99px; padding:11px 16px; background:var(--secondary); color:#fff;
+    box-shadow:0 3px 0 var(--secondary-dark); font:800 17px/1 "Baloo 2",sans-serif; cursor:pointer; }
+  .voice-button.listening { background:var(--primary); box-shadow:0 3px 0 var(--primary-dark); }
+  .voice-button:disabled { background:#d8d2cb; color:#625c69; box-shadow:none; cursor:not-allowed; }
+  .status { min-height:1.45em; margin:0; padding:0 12px 10px; color:var(--secondary-dark); text-align:center; font-size:13px; font-weight:800; }
+  .section-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 2px 7px; color:var(--muted); font-size:13px; font-weight:900; }
+  .section-bar button { border:0; border-radius:99px; padding:7px 11px; background:#f0e9fb; color:var(--purple); font-weight:900; cursor:pointer; }
+  .section-bar button:disabled { opacity:.4; cursor:not-allowed; }
+  .reader-text { min-height:45vh; padding:clamp(18px,4vw,34px); overflow-wrap:anywhere; font-size:clamp(24px,5vw,34px); line-height:1.85; touch-action:pan-y; }
+  .reader-text p { margin:0 0 1em; }
+  .word { position:relative; display:inline; margin:0; padding:1px 2px; border:0; border-radius:7px; background:transparent; color:inherit;
+    font:inherit; line-height:inherit; cursor:pointer; transition:background-color .12s,color .12s,opacity .12s; }
+  .word.current { z-index:1; background:var(--yellow); color:var(--ink); box-shadow:0 0 0 3px rgba(255,201,60,.32); }
+  .word.current::after { content:""; position:absolute; width:9px; height:9px; left:50%; bottom:-10px; transform:translateX(-50%); border-radius:50%; background:var(--primary); }
+  .word.past { color:#5f586f; }
+  .reader-text.reveal .segment.past, .reader-text.reveal .segment.future { color:transparent; text-shadow:none; }
+  .reader-text.reveal .word.past, .reader-text.reveal .word.future { background:#eee7dc; box-shadow:inset 0 -2px 0 #d9cebe; }
+  .reader-text.reveal .word.current { color:var(--ink); background:var(--yellow); box-shadow:0 0 0 3px rgba(255,201,60,.32); }
+  .done-card { display:none; margin:12px 0 0; padding:14px; border:2px solid #baddcc; border-radius:15px; background:#f1fff7; color:var(--secondary-dark); text-align:center; font:800 18px/1.25 "Baloo 2",sans-serif; }
+  .done-card.show { display:block; }
+  .controls { position:fixed; z-index:20; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); transform:translateX(-50%); display:grid; grid-template-columns:1fr 1.25fr 1fr;
+    gap:8px; width:min(calc(100% - 24px),620px); padding:9px; border:2px solid var(--border); border-radius:20px; background:rgba(255,253,249,.96);
+    box-shadow:0 8px 28px rgba(43,33,72,.2); backdrop-filter:blur(8px); }
+  .controls button { min-height:52px; border:0; border-radius:14px; padding:8px; color:#fff; background:var(--purple); font:800 16px/1.05 "Baloo 2",sans-serif; cursor:pointer; }
+  .controls button:nth-child(2) { background:var(--secondary); }
+  .controls button:disabled { opacity:.45; cursor:not-allowed; }
+  .dictionary { position:fixed; z-index:40; width:min(330px,calc(100vw - 24px)); max-height:min(330px,60vh); overflow:auto; padding:14px 38px 14px 14px;
+    border:2px solid var(--purple); border-radius:16px; background:#fff; box-shadow:0 10px 30px rgba(43,33,72,.28); }
+  .dictionary[hidden] { display:none; }
+  .dictionary h2 { margin:0 0 6px; color:var(--purple); font:800 23px/1.1 "Baloo 2",sans-serif; }
+  .dictionary p { margin:6px 0; font-size:15px; line-height:1.35; }
+  .dictionary small { color:var(--muted); font-weight:800; }
+  .dictionary-close { position:absolute; top:6px; right:7px; border:0; background:none; color:var(--muted); font-size:25px; cursor:pointer; }
+  .error { margin:30px auto; padding:22px; text-align:center; }
+  .error h1 { white-space:normal; }
+  .error a { color:var(--secondary-dark); font-weight:900; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  @media (max-width:520px) {
+    .topbar { display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px; }
+    .close-reader { grid-column:1/-1;justify-self:start; }
+    .owl { grid-column:1;grid-row:2; }
+    .title-wrap { grid-column:2;grid-row:2; }
+    .restart-book { grid-column:1/-1;justify-self:stretch;min-height:44px;text-align:center; }
+    .modes { grid-template-columns:1fr; }
+    .voice-button { grid-column:auto; }
+    .reader-text { border-radius:16px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
+  }
+</style>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="reader-look.css">
+</head>
+<body>
+<main class="shell">
+  <div class="topbar">
+    <a class="close-reader" href="index.html" aria-label="Close reader and return to the reading app">← Close</a>
+    <svg class="owl" width="44" height="44" viewBox="0 0 56 56" aria-hidden="true">
+      <ellipse cx="10" cy="34" rx="6" ry="10" fill="#e1543f" transform="rotate(-12 10 34)"/><ellipse cx="46" cy="34" rx="6" ry="10" fill="#e1543f" transform="rotate(12 46 34)"/>
+      <ellipse cx="28" cy="30" rx="19" ry="20" fill="#ff8f59"/><path d="M10 16 L17 6 L21 17Z" fill="#e1543f"/><path d="M46 16 L39 6 L35 17Z" fill="#e1543f"/>
+      <circle cx="19" cy="27" r="9" fill="#fff"/><circle cx="37" cy="27" r="9" fill="#fff"/><circle cx="19" cy="28" r="4.2" fill="#2b2148"/><circle cx="37" cy="28" r="4.2" fill="#2b2148"/>
+      <circle cx="20.5" cy="26.5" r="1.3" fill="#fff"/><circle cx="38.5" cy="26.5" r="1.3" fill="#fff"/><path d="M25 33 L28 38 L31 33Z" fill="#ffc93c"/><path d="M21 35 Q28 44 35 35" stroke="#2b2148" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="title-wrap"><h1 id="bookTitle">Read along</h1><p class="subtitle" id="progressText">Opening your book…</p></div><button id="restartBook" class="restart-book" type="button" hidden>↺ Read again</button>
+    <button id="readAlongLaunch" class="restart-book" type="button">🎧 Read aloud with me</button>
+  </div>
+
+  <section id="readerApp" hidden>
+    <div class="panel">
+      <div class="modes">
+        <label class="toggle"><input id="voiceMode" type="checkbox"> 🎤 Follow my voice</label>
+        <label class="toggle" title="Hide future words and show the current word"><input id="revealMode" type="checkbox"> 🔦 Reveal one word</label>
+        <button class="voice-button" id="voiceButton" type="button">Listen to me read</button>
+      </div>
+      <p class="status" id="readerStatus" aria-live="polite">Tap any word to hear it.</p>
+    </div>
+
+    <div class="section-bar">
+      <button id="previousSection" type="button" aria-label="Previous page or section">← Page</button>
+      <span id="sectionLabel">Page 1</span>
+      <button id="nextSection" type="button" aria-label="Next page or section">Page →</button>
+    </div>
+    <aside class="panel" id="textQualityWarning" role="status" hidden>
+      <strong>This page may have scan mistakes.</strong>
+      <p>Ask a grown-up to re-import the original PDF or clearer page photos using the same book title. This saved text cannot be corrected from the text alone.</p>
+      <a href="index.html">Open book uploads</a>
+    </aside>
+    <article class="panel reader-text" id="readerText" aria-label="Book text"></article>
+    <div class="done-card" id="doneCard" role="status">🌟 You reached the end! Beautiful reading.</div>
+    <details class="panel" id="comprehension-panel" style="margin-top:14px;padding:14px">
+      <summary style="cursor:pointer;min-height:44px;font-weight:800">📖 Think about what you read</summary>
+      <div id="comprehension-practice"></div>
+    </details>
+  </section>
+
+  <section class="panel error" id="readerError" hidden>
+    <h1>This book is not on this device</h1>
+    <p>Ask a grown-up to save it for Read along from the book upload box.</p>
+    <a href="index.html">Back to My reading</a>
+  </section>
+</main>
+
+<nav class="controls" id="manualControls" aria-label="Reading place controls" hidden>
+  <button id="backWord" type="button">← Back</button>
+  <button id="paceButton" type="button">▶ My pace</button>
+  <button id="nextWord" type="button">Next →</button>
+</nav>
+
+<aside class="dictionary" id="dictionary" role="dialog" aria-label="Word definition" hidden>
+  <button class="dictionary-close" id="dictionaryClose" type="button" aria-label="Close definition">×</button>
+  <h2 id="dictionaryWord"></h2>
+  <div id="dictionaryBody"></div>
+</aside>
+
+<script src="extract.js"></script>
+<script src="library.js"></script>
+<script src="reader-logic.js"></script>
+<script src="reader.js"></script>
+<script type="module" src="comprehension.js"></script>
+<script src="/shared/speech.js"></script>
+<script src="read-along.js"></script>
+<script src="/shared/scene-art.js"></script>
+<script src="cover-art.js"></script>
+<script src="word-help.js"></script>
+<script src="reader-look.js"></script>
+</body>
+</html>

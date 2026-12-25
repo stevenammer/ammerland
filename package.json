@@ -1,0 +1,1 @@
+{"name":"kid-effort","private":true,"version":"0.1.0","scripts":{"build":"node scripts/build-www.mjs"},"dependencies":{"@capacitor/android":"^7.4.3","@capacitor/core":"^7.4.3"},"devDependencies":{"@capacitor/cli":"^7.4.3","@stryker-mutator/core":"^8.7.1","fast-check":"^3.23.2","jsdom":"^24.1.3"}}

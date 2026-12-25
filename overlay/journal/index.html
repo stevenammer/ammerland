@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Journal</title>
+<link rel="stylesheet" href="diary.css">
+<style>body{background:#2b1d33}</style>
+</head>
+<body>
+<main class="room">
+  <header class="top">
+    <a class="knob" href="/index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.500 10v9h11v-9M10.500 19v-5h3v5"/></svg></a>
+    <h1 id="title">My Journal</h1>
+    <button id="shut" class="pill" type="button" hidden>Close it</button>
+  </header>
+
+  <div class="desk">
+    <div class="diary" id="diary">
+      <section class="paper" id="paper" inert>
+        <nav class="tabs" aria-label="Diary">
+          <button id="tabToday" type="button" aria-pressed="true">Today</button>
+          <button id="tabPages" type="button" aria-pressed="false">My pages</button>
+        </nav>
+
+        <div id="today" class="leaf">
+          <div class="date"><span id="date"></span><img id="chosen" alt="" hidden></div>
+          <div class="moods" id="moods" role="group" aria-label="How was today?"></div>
+          <textarea id="words" maxlength="600" placeholder="Dear Diary…" aria-label="Write in your diary" spellcheck="false"></textarea>
+          <p id="note" role="status"></p>
+          <div class="tools">
+            <div class="mic-wrap"><button id="micButton" class="soft" type="button">Talk</button></div>
+            <button id="keep" class="gold" type="button">Keep this page</button>
+          </div>
+        </div>
+
+        <div id="pages" class="leaf" hidden>
+          <div class="date"><span id="when"></span><img id="sticker" alt="" hidden></div>
+          <div id="entry" class="entry" tabindex="0" aria-live="polite"></div>
+          <div class="tools flip">
+            <button id="older" class="soft" type="button">◀ Older</button>
+            <span id="count"></span>
+            <button id="newer" class="soft" type="button">Newer ▶</button>
+          </div>
+          <button id="tear" class="quiet" type="button">Tear this page out</button>
+        </div>
+        <div class="turn" id="turn" aria-hidden="true"></div>
+      </section>
+
+      <button class="cover" id="cover" type="button" aria-label="Open my journal">
+        <span class="stitch"></span>
+        <span class="plate">My<br>Journal</span>
+        <img class="bloom" src="/reading/art/thing-flower.webp" alt="">
+        <span class="strap"><span class="lock"></span></span>
+        <img class="key" src="/reading/art/thing-key.webp" alt="">
+        <span class="hint">Tap to open</span>
+      </button>
+    </div>
+  </div>
+</main>
+<script>
+// The coins for writing come from the app's own reward list, twice a day at most.
+window.diaryKept = function () { try { window.KidRewards && KidRewards.done('journal', 'entry'); } catch (e) {} };
+</script>
+<script src="diary.js"></script>
+</body>
+</html>

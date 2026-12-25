@@ -1,0 +1,36 @@
+
+.cert[class*="fr-"] { position: relative; }
+.cert[class*="fr-"]::before, .cert[class*="fr-"]::after { display: block; font-size: 22px; letter-spacing: .3em; line-height: 1.4; }
+.cert[class*="fr-"]::before { margin-bottom: 4px; }
+.cert[class*="fr-"]::after { margin-top: 4px; }
+.cert-stickers { font-size: 30px; line-height: 1.3; margin-top: 8px; letter-spacing: .15em; }
+
+.cert.fr-rainbow { border: 10px solid transparent; border-image: linear-gradient(135deg, #ff5fa8, #b48cff, #5cc3ff, #4fd6a0, #ffe56b) 1; background: #fffdf8; }
+.cert.fr-rainbow::before, .cert.fr-rainbow::after { content: "\1F308  \2728  \1F308"; }
+
+.cert.fr-paws { border: 9px dotted #7a4fd0; background: #fbf7ff; border-radius: 22px; }
+.cert.fr-paws::before, .cert.fr-paws::after { content: "\1F43E \1F43E \1F43E \1F43E"; }
+
+.cert.fr-stars { border: 10px double #c79a00; background: #fffbea; }
+.cert.fr-stars::before, .cert.fr-stars::after { content: "\2B50 \2728 \2B50 \2728 \2B50"; }
+
+.cert.fr-hearts { border: 10px ridge #e0629f; background: #fff5fa; border-radius: 26px; }
+.cert.fr-hearts::before { content: "\1F380 \1F497 \1F380"; }
+.cert.fr-hearts::after { content: "\1F497 \1F497 \1F497"; }
+
+.cert.fr-garden { border: 10px solid transparent; border-image: linear-gradient(90deg, #3aa968, #f08ac0, #3aa968, #b18cff) 1; background: #f7fff8; }
+.cert.fr-garden::before, .cert.fr-garden::after { content: "\1F33A \1F33F \1F337 \1F33F \1F33C"; }
+
+.cert.fr-unicorn { border: 10px solid transparent; border-image: linear-gradient(135deg, #f6a9d2, #c9b5ff, #a9d4ff, #bff0ea) 1; background: linear-gradient(160deg, #fff7fc, #f4f0ff); }
+.cert.fr-unicorn::before { content: "\1F984 \2728 \1F308 \2728 \1F984"; }
+.cert.fr-unicorn::after { content: "\2601\FE0F \1F319 \2601\FE0F"; }
+
+.cert.fr-royal { border: 14px double #b8860b; background: linear-gradient(160deg, #fffdf2, #fff3c2 55%, #fffdf2); box-shadow: 0 0 0 4px #fff, 0 0 28px rgba(184, 134, 11, .45); border-radius: 12px; }
+.cert.fr-royal::before, .cert.fr-royal::after { content: "\1F451 \2728 \1F451 \2728 \1F451"; }
+
+
+.frame-pv.cert { padding: 8px 6px; margin: 0; font-size: 11px; }
+.frame-pv.cert .c1 { font-size: 20px; } .frame-pv.cert .c2 { font-size: 14px; margin: 0; } .frame-pv.cert .c3 { font-size: 11px; margin: 0; }
+.frame-pv.cert[class*="fr-"]::before, .frame-pv.cert[class*="fr-"]::after { font-size: 11px; line-height: 1.2; margin: 0; }
+.frame-pv.cert { border-width: 6px; }
+@media print { .cert[class*="fr-"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

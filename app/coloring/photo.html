@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/shared/saves.js"></script>
+<script src="/shared/parent-logic.js"></script>
+<script src="/shared/parent.js"></script>
+<script src="/shared/voice-player.js"></script>
+<script src="/shared/names.js"></script>
+<script src="/shared/art.js"></script>
+<script src="/shared/party.js"></script>
+<script src="/shared/wow.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Picture Coloring Page</title>
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/shared/kid.css">
+<link rel="stylesheet" href="/coloring/photo.css">
+<script>
+(function(){var p=new URLSearchParams(location.search).get("kid");
+ if(p){try{localStorage.setItem("kid.name",p)}catch(e){}}})();
+</script>
+</head>
+<body class="kid photo">
+<div class="pw">
+  <a class="back" href="/coloring/index.html">&larr; Coloring</a>
+  <h1 class="sparkle-title"><span class="sp">&#10024;</span> Make my picture a coloring page <span class="sp">&#10024;</span></h1>
+
+  
+  <section id="scrStart" class="scr">
+    <div class="privacy">&#128274; Your picture stays on this tablet. It never goes on the internet, and nobody else can see it.</div>
+    <div class="pcard">
+      <div class="row c">
+        <button id="btnCamera" class="bigbtn go" type="button">&#128247; Take a photo</button>
+        <button id="btnChoose" class="bigbtn" type="button">&#128444;&#65039; Choose a picture</button>
+        <button id="btnShelf" class="bigbtn white" type="button">&#127912; My coloring pages</button>
+      </div>
+      <input id="inCamera" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff" capture="environment" hidden>
+      <input id="inChoose" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff" hidden>
+      <p class="gentle">Pictures of people are okay! If it is someone else's picture, ask them first. &#128156;</p>
+      <p class="coinline" id="coinInfo"></p>
+    </div>
+    <div id="startMsg" class="msg" hidden></div>
+  </section>
+
+  
+  <section id="scrTune" class="scr" hidden>
+    <div class="cmp">
+      <figure><figcaption>My picture</figcaption><canvas id="cPhoto" width="10" height="10"></canvas></figure>
+      <figure><figcaption>My coloring page</figcaption><canvas id="cPreview" width="10" height="10"></canvas></figure>
+    </div>
+    <div class="busy" id="busy" aria-live="polite"></div>
+    <div class="pcard">
+      <div class="sl"><div class="ends"><span>Fewer lines</span><span>More lines</span></div><input id="slLines" type="range" min="0" max="100" value="50" aria-label="Fewer lines or more lines"></div>
+      <div class="sl"><div class="ends"><span>Thinner</span><span>Thicker</span></div><input id="slThick" type="range" min="0" max="100" value="35" aria-label="Thinner or thicker lines"></div>
+      <div class="sl"><div class="ends"><span>Simple</span><span>Detailed</span></div><input id="slDetail" type="range" min="0" max="100" value="50" aria-label="Simple or detailed"></div>
+      <div class="row c">
+        <button id="btnSimpler" class="white tb" type="button">&#129529; Make it simpler</button>
+        <button id="btnOther" class="white tb" type="button">&#128260; Pick a different picture</button>
+      </div>
+    </div>
+    <div class="row c">
+      <button id="btnConvert" class="bigbtn go" type="button">Make my coloring page</button>
+    </div>
+    <div id="tuneMsg" class="msg" hidden></div>
+  </section>
+
+  
+  <section id="scrColor" class="scr" hidden>
+    <div id="viewport"><div id="stage"><canvas id="cPaint"></canvas><canvas id="cLines"></canvas></div>
+      <div class="vbar vl"><button class="tb" id="bUndo" type="button" aria-label="Undo">&#8630;</button><button class="tb" id="bRedo" type="button" aria-label="Redo">&#8631;</button></div>
+      <div class="vbar vr"><button class="tb" id="bZoomOut" type="button" aria-label="Zoom out">&minus;</button><button class="tb" id="bZoomIn" type="button" aria-label="Zoom in">+</button><button class="tb" id="bFit" type="button" aria-label="Fit to screen">&#128269;</button></div></div>
+    <div class="tools" role="toolbar" aria-label="Tools">
+      <button class="tb on" id="tBucket" data-tool="bucket" type="button">&#129699; Fill</button>
+      <button class="tb" id="tCrayon" data-tool="crayon" type="button">&#128396;&#65039; Crayon</button>
+      <button class="tb" id="tMarker" data-tool="marker" type="button">&#128395;&#65039; Marker</button>
+      <button class="tb" id="tEraser" data-tool="eraser" type="button">&#129529; Eraser</button>
+      <span style="width:8px"></span>
+      <button class="tb" data-size="0" type="button" aria-label="Small brush">&#9679;</button>
+      <button class="tb on" data-size="1" type="button" aria-label="Medium brush" style="font-size:20px">&#9679;</button>
+      <button class="tb" data-size="2" type="button" aria-label="Big brush" style="font-size:26px">&#9679;</button>
+      <button class="tb" data-size="3" type="button" aria-label="Huge brush" style="font-size:32px">&#9679;</button>
+    </div>
+    <div class="pcard">
+      <div class="tools" id="swatches"></div>
+      <div class="row"><canvas id="rainbow" width="420" height="38" aria-label="Rainbow color picker"></canvas><span class="cur" id="curColor"></span></div>
+      <div class="sl"><div class="ends"><span>Light</span><span>Deep</span></div><input id="slLight" type="range" min="0" max="100" value="30" aria-label="Light or deep color"></div>
+    </div>
+    <div class="tools">
+      <button class="tb" id="bClear" type="button">&#128260; Start over</button>
+    </div>
+    <div class="pcard">
+      <div class="row">
+        <input id="pageName" type="text" maxlength="40" value="My picture" aria-label="Name of my coloring page" style="flex:1;min-width:160px">
+        <button id="bSave" class="bigbtn go" type="button">&#128190; Save to My pages</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="bPrint" class="tb" type="button">&#128424;&#65039; Print</button>
+        <button id="bDownload" class="tb" type="button">&#11015;&#65039; Save to tablet</button>
+        <button id="bShelf2" class="tb" type="button">&#127912; My coloring pages</button>
+        <button id="bHome" class="tb" type="button">&#127968; New picture</button>
+      </div>
+      <div id="colorMsg" class="msg" hidden></div>
+    </div>
+  </section>
+
+  
+  <section id="scrShelf" class="scr" hidden>
+    <div class="row" style="margin-bottom:12px"><button id="btnShelfBack" class="white tb" type="button">&larr; Back</button></div>
+    <div id="shelfMsg" class="msg" hidden></div>
+    <div id="shelfEmpty" class="pcard" hidden>No pages saved yet. Make one and press Save! &#127775;</div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+</div>
+<div id="printSheet" aria-hidden="true"></div>
+<script src="/shared/unlocks.js"></script><script src="/shared/shop-catalog.js"></script><script src="/shared/shop-equip.js"></script>
+<script src="/shared/image-input.js"></script>
+<script src="/coloring/lineart.js"></script>
+<script src="/coloring/fill.js"></script>
+<script src="/coloring/photo.js"></script>
+</body>
+</html>

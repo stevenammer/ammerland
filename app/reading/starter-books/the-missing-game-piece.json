@@ -1,0 +1,80 @@
+{
+  "title": "The Missing Game Piece",
+  "sourceType": "original",
+  "kind": "fiction",
+  "textDifficulty": "Short story with dialogue and clear cause-and-effect; describes the passage, not a reader’s ability.",
+  "storyProblem": "Ari wants to join a game, but the group cannot find its last game piece.",
+  "theme": "Asking a kind question can open a way to help.",
+  "sections": [
+    "Ari heard a happy clatter in the library. Three kids were setting up a game with bright wooden planets. Ari wanted to play, but the group looked busy.\n\nAri took one step closer. “Could I watch for a turn?” Ari asked. Jo smiled. “Sure. We’re missing one planet, so we can’t start yet.” The group searched the box, the table, and the shelf.",
+    "Ari spotted a round blue shape under a chair. It was the missing planet. Ari picked it up and asked, “Is this the one?” Jo nodded. The players made room at the table.\n\nThe first round was quick. Ari did not know every rule, so Jo explained one step at a time. Ari moved a yellow planet. Then Jo took a turn. Everyone had a chance to think.",
+    "At the end, Ari’s team came in second. “Want to play again?” Jo asked. Ari said yes. A new player arrived, and Ari showed them where the rules were.\n\nThe blue planet rolled off the table. Everyone laughed and found it together. Ari had joined the game by asking, helping, and taking turns. The library clattered with happy voices again."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "What makes Ari unsure about joining at first?",
+        "choices": [
+          "The group looks busy",
+          "The game is too loud",
+          "Ari forgot the rules"
+        ],
+        "answer": 0,
+        "evidenceQuote": "the group looked busy."
+      },
+      {
+        "q": "What is missing from the game?",
+        "choices": [
+          "A game board",
+          "A chair",
+          "One planet"
+        ],
+        "answer": 2,
+        "evidenceQuote": "We’re missing one planet"
+      },
+      {
+        "q": "Where does Ari find the blue shape?",
+        "choices": [
+          "Under a chair",
+          "Inside a book",
+          "Behind a door"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Ari spotted a round blue shape under a chair."
+      },
+      {
+        "q": "How does Jo explain the rules?",
+        "choices": [
+          "All at once",
+          "By writing a long letter",
+          "One step at a time"
+        ],
+        "answer": 2,
+        "evidenceQuote": "Jo explained one step at a time."
+      },
+      {
+        "q": "Which place does Ari’s team come in?",
+        "choices": [
+          "First",
+          "Second",
+          "Fourth"
+        ],
+        "answer": 1,
+        "evidenceQuote": "Ari’s team came in second."
+      },
+      {
+        "q": "What does Ari show the new player?",
+        "choices": [
+          "Where the rules are",
+          "How to leave",
+          "Where the librarian sits"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Ari showed them where the rules were."
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "the-missing-game-piece.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>FamilyTube</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h1 id="name">FamilyTube</h1><p id="hello"></p></header>
+<main>
+<section id="gate" hidden><h2 id="gateTitle"></h2><p id="gateWords"></p>
+<form id="codeForm"><label for="code">Invite code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH-JKLM"></form>
+<button id="join" type="button" hidden>Come in</button></section>
+<section id="inside" hidden>
+<div id="posts"></div>
+<p id="none" hidden>Nothing posted yet. New things show up here by themselves.</p>
+<section id="wall" class="card"><h2>Say hello</h2></section>
+<p class="foot"><button id="leave" type="button" class="quiet">Sign out on this device</button></p>
+</section>
+</main>
+<script src="/app.js"></script>
+</body></html>

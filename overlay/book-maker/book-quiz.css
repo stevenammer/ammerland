@@ -1,0 +1,18 @@
+/* A quiz for one of her own books, and the page where she writes the questions. */
+.card.quiz{width:min(100%,760px);max-height:calc(100dvh - 24px);overflow-y:auto;gap:calc(var(--u)*1.4)}
+.quiz .step{margin:0;text-align:center;color:var(--soft);font-weight:700;font-size:clamp(16px,2.2vmin,24px)}
+.quiz .ask{margin:0;text-align:center;color:var(--ink);font:700 clamp(21px,3.4vmin,38px)/1.3 var(--serif);overflow-wrap:anywhere}
+.quiz .pick{display:block;width:100%;min-height:max(60px,8vmin);padding:.5em .9em;border:3px solid #cdb48b;border-radius:18px;background:#fffaf0;color:var(--ink);font:600 clamp(19px,2.9vmin,32px)/1.25 var(--ui);text-align:left;overflow-wrap:anywhere}
+.quiz .pick.right{border-color:#3c9a63;background:#dff5e3}
+.quiz .pick.right::after{content:" ✓";color:#1f7a45;font-weight:800}
+.quiz .pick.miss{border-color:#c9853a;background:#ffefd6}
+.quiz .proof{margin:0;padding:.6em .8em;border-left:6px solid #d9a95c;border-radius:8px;background:#fff3d2;color:#4a2a1c;font:clamp(18px,2.6vmin,28px)/1.35 var(--serif);overflow-wrap:anywhere}
+.quiz label{display:block;width:100%;text-align:left;color:var(--ink);font-weight:700;font-size:clamp(17px,2.4vmin,26px)}
+.quiz input{display:block;width:100%;min-height:max(54px,7vmin);margin-top:4px;padding:0 .6em;border:3px solid #cdb48b;border-radius:14px;background:#fff;color:var(--ink);font:600 clamp(19px,2.8vmin,30px) var(--ui);user-select:text;-webkit-user-select:text}
+.quiz .good input{border-color:#3c9a63}
+.quiz .two{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.quiz .two .btn{flex:1 1 200px}
+.quiz .stars{display:flex;justify-content:center;gap:8px}
+.quiz .stars img{width:clamp(60px,12vmin,120px)}
+.quiz .stars img.off{filter:grayscale(1);opacity:.3}
+.tome .by{flex:none;margin-top:-.4em;font:600 clamp(14px,1.8vmin,20px)/1.2 var(--serif);opacity:.9;overflow-wrap:anywhere}

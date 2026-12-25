@@ -1,0 +1,31 @@
+.talk-practice { padding: 16px 14px 44px; }
+.shell { width: min(100%, 620px); margin: 0 auto; }
+.kid-header { margin: 0 0 14px; }
+.kid-header h1 { color: var(--purple-deep); }
+.privacy-note, .grownup-note { margin: 0 0 14px; padding: 12px 14px; border: 2px solid #fff; border-radius: 15px; background: rgba(255,255,255,.82); color: var(--ink-soft); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.grownup-note { margin: 14px 0 0; text-align: center; }
+.screen-title { margin: 4px 0 10px; color: var(--purple-deep); font-size: 21px; }
+.scene-list { display: grid; gap: 11px; }
+.scene-card { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 11px; width: 100%; min-height: 76px; padding: 12px 14px; text-align: left; background: #fff; }
+.scene-card .scene-icon { font-size: 34px; text-align: center; }
+.scene-card .scene-name { display: block; color: var(--purple-deep); font-size: 16px; font-weight: 900; }
+.practice-card { margin: 10px 0; padding: 16px; border: 3px solid #fff; border-radius: 19px; background: var(--card); box-shadow: 0 5px 0 var(--shadow-color); }
+.practice-card h2 { margin: 0 0 8px; font-size: 19px; }
+.practice-card p { margin: 8px 0; line-height: 1.48; font-size: 16px; }
+.stage-label { display: inline-block; margin-bottom: 6px; padding: 5px 10px; border-radius: 999px; background: #f1ebff; color: var(--purple-deep); font-size: 13px; font-weight: 900; }
+.starter-list { display: grid; gap: 8px; margin: 12px 0; }
+.starter-choice { min-height: 48px; padding: 9px 12px; background: #fff; color: var(--ink); text-align: left; }
+.starter-choice[aria-pressed="true"] { border-color: var(--purple); background: #f1ebff; }
+.starter-choice .pick-label { display: block; margin-bottom: 3px; color: var(--purple-deep); font-size: 12px; font-weight: 900; }
+.answer-label { display: block; margin: 12px 0 6px; color: var(--purple-deep); font-weight: 900; }
+.practice-input { display: block; width: 100%; min-height: 78px; padding: 11px 12px; resize: vertical; font: inherit; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.actions button { flex: 1 1 145px; }
+.skip-action { min-width: 100%; }
+.fiction-tag { color: var(--ink-soft); font-size: 13px !important; font-weight: 800; }
+.safety-card { border-color: #f8d5dd; background: #fff9fa; }
+.safety-card h2 { color: #8a1730; }
+.safety-card p { color: #402b35; }
+.done-card { text-align: center; }
+.done-card .big-icon { display: block; margin: 3px 0; font-size: 45px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

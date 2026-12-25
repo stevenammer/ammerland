@@ -1,0 +1,6 @@
+/* Coins earned here: a small note at the edge, never over the game. Tapped, it opens up. */
+#kid-reward{position:fixed!important;left:10px!important;right:auto!important;top:86px!important;bottom:auto!important;margin:0!important;z-index:25!important;width:auto!important;max-width:min(400px,92vw)!important}
+#kid-reward:not(.open){padding:6px 14px!important;border-radius:26px!important;min-height:48px;display:flex;align-items:center;overflow:hidden!important}
+#kid-reward:not(.open)>*:not(.hr-top),#kid-reward:not(.open) .hr-x{display:none!important}
+#kid-reward:not(.open) .hr-coins{font-size:19px!important}
+#kid-reward.open{z-index:55!important}#kid-reward.open button{min-height:48px!important;min-width:48px}

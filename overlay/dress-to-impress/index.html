@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Dress Up</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="dressing">
+  <header id="top">
+    <button id="home" type="button" aria-label="Home"><span aria-hidden="true">🏠</span></button>
+    <button id="themeButton" type="button"></button>
+    <button id="clock" type="button"></button>
+    <button id="lookbook" type="button" aria-label="Lookbook and ribbons"><span aria-hidden="true">📖</span></button>
+    <button id="shop" type="button" aria-label="Sparkles shop"><span aria-hidden="true">🛍️</span></button>
+    <button id="help" type="button" aria-label="How to play"><span aria-hidden="true">❓</span></button>
+  </header>
+  <section id="stage" class="view" aria-label="Your doll">
+    <p id="loading" aria-hidden="true">✨</p>
+    <div id="wearing" role="group" aria-label="What you are wearing"></div>
+    <div id="fans" aria-live="off"></div>
+    <button id="undo" type="button" aria-label="Undo">↩️</button>
+    <button id="surprise" type="button" aria-label="Surprise me!">🎲</button>
+  </section>
+  <section id="wardrobe">
+    <nav id="tabs"></nav>
+    <div id="grid"></div>
+    <div id="style">
+      <div id="swatches"></div>
+      <div id="second"><div id="parts" role="group" aria-label="Which part to color"></div><div id="patterns"></div></div>
+    </div>
+    <button id="done" type="button" class="primary"><span aria-hidden="true">🌟</span> Show it off!</button>
+  </section>
+</main>
+<div id="show" hidden>
+  <div id="runway" hidden>
+    <div id="catwalk" class="view"></div>
+    <p id="caption"></p>
+    <div id="cheers"></div>
+    <div id="photos"></div>
+    <div id="nameplate" hidden><b></b><span></span></div>
+    <div id="said" hidden><b></b><span></span></div>
+    <div id="poses" hidden></div>
+    <button id="skip" type="button" aria-label="Next">⏭️</button>
+    <div id="curtain"><p><span></span><b></b><i></i></p></div>
+  </div>
+  <div id="rating" hidden>
+    <div id="podium" class="view"></div>
+    <div id="info">
+      <h2 id="title"></h2>
+      <div id="stars" role="img"></div>
+      <p id="ribbon"></p>
+      <div id="career"></div>
+      <div id="gift" hidden></div>
+      <p id="earned" hidden></p>
+      <div id="buttons">
+        <button id="again" type="button" class="primary"><span aria-hidden="true">🔁</span> New show!</button>
+        <button id="keep" type="button"><span aria-hidden="true">👗</span> Keep dressing</button>
+        <button id="save" type="button">💾 Save to Lookbook</button>
+        <button id="print" type="button"><span aria-hidden="true">🖨️</span> Print my look</button>
+      </div>
+      <h3>What the judges loved</h3>
+      <div id="judges"></div>
+      <h3>From the other models</h3>
+      <div id="friends"></div>
+    </div>
+  </div>
+  <div id="flash"></div>
+</div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="card">
+    <header><h2 id="modalTitle"></h2><button id="modalClose" type="button" aria-label="Close">✖️</button></header>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<p id="toast" role="status" hidden></p>
+<div id="printcard" aria-hidden="true"></div>
+<script src="/shared/coins.js"></script>
+<script src="/shared/unlocks.js"></script>
+<script src="/shared/shop-catalog.js"></script>
+<script src="logic.js"></script>
+<script src="looks3d.js"></script>
+<script src="show.js"></script>
+<script src="saves.js"></script>
+<script src="sounds.js"></script>
+<script src="voice.js"></script>
+<script src="game.js"></script>
+<script src="/shared/dress-sparkle.js" defer></script>
+</body></html>

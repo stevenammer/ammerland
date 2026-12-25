@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/shared/saves.js"></script>
+<script src="/shared/parent-logic.js"></script>
+<script src="/shared/parent.js"></script>
+<script src="/shared/voice-player.js"></script>
+<script src="/shared/names.js"></script>
+<script src="/shared/art.js"></script>
+<script src="/shared/party.js"></script>
+<script src="/shared/wow.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Channel</title><link rel="stylesheet" href="show.css"></head>
+<body>
+<header><a class="btn" id="home" href="/index.html">🏠 Home</a><h1 id="name">My Channel</h1></header>
+<main>
+<section id="shelf">
+<button id="fresh" class="hero"><span class="dot">🎬</span><span><b>Make a new show</b><small>Use your drawings, looks and books</small></span></button>
+<div id="shows" class="grid"></div>
+<p id="none" class="soft" hidden>Your shows go here. Make the first one!</p>
+</section>
+<section id="desk" hidden>
+<label class="title">What is your show called?<input id="title" maxlength="60" autocomplete="off"></label>
+<h2>Your scenes</h2>
+<div id="scenes" class="strip"></div>
+<p id="empty" class="soft">Add something from below. Each one is a scene.</p>
+<div class="row"><button class="btn go" id="play">▶ Play my show</button><button class="btn plain" id="done">Back to my shows</button><button class="btn plain" id="bin">🗑️ Throw away</button></div>
+<p id="kept" class="kept" role="status"></p>
+<h2>Add a scene</h2>
+<div id="tray" class="tray"></div>
+<div class="row"><a class="btn plain" href="/coloring/index.html">🖍️ Draw one</a><a class="btn plain" href="/dress-to-impress/index.html">👗 Make a look</a><a class="btn plain" href="/book-maker/index.html">📖 Make a book</a></div>
+</section>
+</main>
+<div id="stage" role="dialog" aria-modal="true" aria-label="My show" hidden><div id="frame"></div><p id="words"></p><div class="bar"><button id="back" aria-label="Back a scene">⏮</button><button id="hold" aria-label="Pause">⏸</button><button id="next" aria-label="Next scene">⏭</button><button id="shut">✕ Close</button></div></div>
+<script src="/reading/pictures.js"></script>
+<script src="/reading/legacy-art.js"></script>
+<script src="/book-maker/store.js"></script>
+<script src="craft.js"></script>
+<script src="shows.js"></script>
+<script src="show.js"></script>
+</body></html>

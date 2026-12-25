@@ -1,0 +1,90 @@
+{
+  "title": "Chameleons and Color Clues",
+  "sourceType": "original",
+  "kind": "informational",
+  "textDifficulty": "Short factual paragraphs with a few science words; describes text demand, not reader ability.",
+  "sources": [
+    {
+      "title": "How do chameleons change color?",
+      "publisher": "Washington State University, Ask Dr. Universe",
+      "url": "https://askdruniverse.wsu.edu/2016/01/25/how-do-chameleons-change-color/"
+    },
+    {
+      "title": "Florida’s Introduced Reptiles: Veiled Chameleon, Oustalet’s Chameleon, and Panther Chameleon",
+      "publisher": "University of Florida IFAS Extension",
+      "url": "https://ask.ifas.ufl.edu/publication/UW501"
+    }
+  ],
+  "sections": [
+    "Chameleons are lizards with many special features. Some kinds can change the colors or patterns on their skin. Not every chameleon changes in the same way. A chameleon cannot simply copy every color it sees.\n\nColor can help a chameleon communicate with another chameleon. A color change can also help with body temperature. For example, darker colors can help some chameleons take in more warmth.",
+    "Color is only one way to stay safe. A chameleon may blend with parts of its surroundings, but it cannot become an exact copy of any background. Some chameleons also use body movements or sounds. Different kinds of chameleons have different habits.\n\nA chameleon’s eyes can look in different directions. This helps it watch for food and notice what is happening around it. Its long, sticky tongue can catch some insects.",
+    "Scientists learn about animals by making careful observations. They write down what they see, where the animal is, and what it does. One observation does not explain every chameleon.\n\nIf you see a chameleon change color in a photograph or video, ask: What else is happening? Is the animal warming up? Is another chameleon nearby? Is the light changing? A good science question leaves room for more than one clue."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "Can every chameleon change in exactly the same way?",
+        "choices": [
+          "Yes; they all change the same colors",
+          "No; different kinds have different habits",
+          "The passage does not say"
+        ],
+        "answer": 1,
+        "evidenceQuote": "Different kinds of chameleons have different habits."
+      },
+      {
+        "q": "What is one reason color can change?",
+        "choices": [
+          "Reading a map",
+          "Finding water underground",
+          "Communication"
+        ],
+        "answer": 2,
+        "evidenceQuote": "Color can help a chameleon communicate with another chameleon."
+      },
+      {
+        "q": "What can darker colors help some chameleons do?",
+        "choices": [
+          "Take in more warmth",
+          "Fly farther",
+          "Grow larger eyes"
+        ],
+        "answer": 0,
+        "evidenceQuote": "darker colors can help some chameleons take in more warmth."
+      },
+      {
+        "q": "Can a chameleon become an exact copy of any background?",
+        "choices": [
+          "Yes",
+          "Only at night",
+          "No"
+        ],
+        "answer": 2,
+        "evidenceQuote": "it cannot become an exact copy of any background."
+      },
+      {
+        "q": "What can a long, sticky tongue catch?",
+        "choices": [
+          "Leaves",
+          "Some insects",
+          "Stones"
+        ],
+        "answer": 1,
+        "evidenceQuote": "Its long, sticky tongue can catch some insects."
+      },
+      {
+        "q": "What should a scientist write down during an observation?",
+        "choices": [
+          "What they see, where the animal is, and what it does",
+          "Only the animal’s color",
+          "A guess about what it is thinking"
+        ],
+        "answer": 0,
+        "evidenceQuote": "They write down what they see, where the animal is, and what it does."
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "chameleons-and-color.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}

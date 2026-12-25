@@ -1,0 +1,127 @@
+{
+ "model": {
+  "claude-sonnet-5-6": {
+   "api_messages": 4144,
+   "input": 3102773,
+   "cache_write": 43924900,
+   "cache_read": 882480453,
+   "output": 3983697,
+   "tool_calls": 5766,
+   "tool_errors": 183,
+   "active_min": 5626.7,
+   "agents": 55
+  },
+  "claude-opus-5-6": {
+   "api_messages": 1632,
+   "input": 764273,
+   "cache_write": 30024847,
+   "cache_read": 344411009,
+   "output": 3351274,
+   "tool_calls": 3091,
+   "tool_errors": 94,
+   "active_min": 2536.0,
+   "agents": 21
+  },
+  "claude-haiku-5-5": {
+   "api_messages": 11,
+   "input": 22,
+   "cache_write": 136209,
+   "cache_read": 831860,
+   "output": 27986,
+   "tool_calls": 25,
+   "tool_errors": 1,
+   "active_min": 7.0,
+   "agents": 1
+  }
+ },
+ "role": {
+  "orchestrator": {
+   "api_messages": 1862,
+   "input": 715295,
+   "cache_write": 12302090,
+   "cache_read": 450029986,
+   "output": 1054877,
+   "tool_calls": 2024,
+   "tool_errors": 48,
+   "active_min": 2757.7,
+   "agents": 2
+  },
+  "build/other": {
+   "api_messages": 3158,
+   "input": 2564872,
+   "cache_write": 50128654,
+   "cache_read": 637541726,
+   "output": 5409303,
+   "tool_calls": 5527,
+   "tool_errors": 182,
+   "active_min": 4266.6,
+   "agents": 49
+  },
+  "judge/review": {
+   "api_messages": 157,
+   "input": 196522,
+   "cache_write": 2260383,
+   "cache_read": 15665907,
+   "output": 175010,
+   "tool_calls": 467,
+   "tool_errors": 9,
+   "active_min": 164.2,
+   "agents": 17
+  },
+  "test-writing": {
+   "api_messages": 385,
+   "input": 49633,
+   "cache_write": 7845451,
+   "cache_read": 76860204,
+   "output": 466489,
+   "tool_calls": 560,
+   "tool_errors": 22,
+   "active_min": 771.1,
+   "agents": 4
+  },
+  "fix": {
+   "api_messages": 225,
+   "input": 340746,
+   "cache_write": 1549378,
+   "cache_read": 47625499,
+   "output": 257278,
+   "tool_calls": 304,
+   "tool_errors": 17,
+   "active_min": 210.1,
+   "agents": 5
+  }
+ },
+ "commits": {
+  "Claude Sonnet 5.6": {
+   "n": 97,
+   "added": 24127,
+   "deleted": 1474,
+   "test_added": 3525,
+   "fixlike": 11
+  },
+  "Claude Opus 5.6": {
+   "n": 84,
+   "added": 27903,
+   "deleted": 5533,
+   "test_added": 4810,
+   "fixlike": 6
+  },
+  "none": {
+   "n": 1,
+   "added": 1,
+   "deleted": 1,
+   "test_added": 0,
+   "fixlike": 0
+  }
+ },
+ "surviving_lines": {
+  "Claude Sonnet 5.6": 17766,
+  "Claude Opus 5.6": 26530,
+  "merge/unmatched": 83,
+  "none": 1
+ },
+ "owner_prompts": 108,
+ "agents": 77,
+ "first_commit": "2026-12-22T13:05:56-05:00",
+ "last_commit": "2026-12-25T06:44:31-05:00"
+}

@@ -1,0 +1,112 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd3ff;font-family:Fredoka,system-ui,sans-serif;color:#2b1c48;touch-action:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:10px 12px;pointer-events:none}
+#top>*{pointer-events:auto}
+.spacer{flex:1;pointer-events:none!important}
+.round{width:66px;height:66px;flex:none;border-radius:50%;background:#fffdf4;box-shadow:0 5px 0 #0003;font-size:32px;display:flex;align-items:center;justify-content:center}
+.round svg{width:36px;height:36px;fill:#5b3fb5}
+.round:active,.side:active,.block:active,.big:active,#jump:active,#remove:active,#bag:active{transform:translateY(3px) scale(.95)}
+#goalBtn{display:flex;align-items:center;gap:8px;min-height:60px;max-width:46vw;padding:6px 18px;border-radius:32px;background:#fff3c4;box-shadow:0 5px 0 #0003;font-size:20px;font-weight:700;text-align:left;line-height:1.1}
+#goalBtn b{font-size:28px}
+#side{position:fixed;right:10px;top:92px;display:grid;grid-auto-flow:column;direction:rtl;justify-items:center;align-items:center;gap:8px}
+.side{direction:ltr}
+.side{width:72px;height:72px;border-radius:24px;background:#fffdf4d9;box-shadow:0 4px 0 #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:0}
+.side svg{width:38px;height:38px}
+.side:disabled{display:none}
+.round svg{width:40px;height:40px}
+#walk[aria-pressed=false]{background:#8ee53f}
+#berries{position:fixed;left:14px;top:88px;display:flex;align-items:center;gap:6px;padding:4px 14px 4px 8px;border-radius:24px;background:#fffdf4d9;box-shadow:0 4px 0 #0003;font-size:22px;pointer-events:none}
+#berries svg{width:34px;height:34px}
+#aim{position:fixed;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;background:conic-gradient(#ffd23f calc(var(--dug,0)*1%),transparent 0);-webkit-mask:radial-gradient(circle,#000 7px,transparent 7.5px,transparent 15px,#000 15.5px);mask:radial-gradient(circle,#000 7px,transparent 7.5px,transparent 15px,#000 15.5px)}
+#aim i{position:absolute;left:15px;top:15px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #2b1c48}
+#hint{position:fixed;left:50%;transform:translate(-50%,26px) scale(.8);padding:5px 16px;border-radius:20px;background:#2b1c48d9;color:#fff;font-size:20px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+#hint.show{opacity:1;transform:translate(-50%,26px)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:flex-end;justify-content:center;padding:0 8px 10px;pointer-events:none}
+#bar button{pointer-events:auto}
+#blocks{display:flex;gap:6px}
+.block,#bag{width:72px;height:72px;flex:none;border-radius:20px;background:#fffdf4b8;box-shadow:0 4px 0 #0003;padding:3px;border:4px solid #ffffff90}
+.block canvas,#bag svg{width:100%;height:100%;display:block}
+#bag{background:#fff3c4;border-color:#fff}
+.block.on{border-color:#ff5fa8;background:#fff;transform:translateY(-8px);box-shadow:0 10px 0 #0003}
+.digging .block.on{border-color:#ffffff90;background:#fffdf4b8;transform:none;box-shadow:0 4px 0 #0003}
+#stick{position:fixed;left:18px;width:150px;height:150px;border-radius:50%;background:#ffffff38;border:4px solid #ffffffb0;touch-action:none}
+#stick i{position:absolute;left:39px;top:39px;width:64px;height:64px;border-radius:50%;background:#ffd23fe0;box-shadow:0 4px 0 #0003;pointer-events:none}
+#jump,#remove{position:fixed;border-radius:50%;box-shadow:0 5px 0 #0003;touch-action:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#jump{right:18px;width:100px;height:100px;background:#7ee065d0}
+#jump svg{width:56px;height:56px}
+#remove{right:26px;width:84px;height:84px;background:#fffdf4d9;border:5px solid #ffffff90;font-size:15px;font-weight:700}
+#remove svg{width:46px;height:46px}
+#remove.on{background:#ffd23f;border-color:#ff5fa8}
+#dream{position:fixed;inset:0;z-index:3;background:radial-gradient(#26306e,#0d1030);opacity:0;pointer-events:none;transition:opacity .7s}
+#dream.on{opacity:1}
+#toast{position:fixed;left:50%;top:100px;transform:translate(-50%,-12px);max-width:min(86vw,640px);width:max-content;padding:12px 24px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #0003;font-size:24px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:14px;height:20px;border-radius:4px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.panel{position:fixed;inset:0;background:#241548aa;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.card{width:min(720px,100%);max-height:100%;overflow:auto;touch-action:pan-y;background:#fff8e8;border-radius:36px;border:6px solid #fff;padding:18px 22px;text-align:center}
+.card h2{margin:0 0 12px;font-size:32px}
+#places .card{width:min(980px,100%)}
+#placeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.place{min-height:120px;border-radius:26px;padding:10px;background:#cfeeff;box-shadow:0 5px 0 #0002;border:5px solid transparent;font-size:22px;font-weight:700}
+.place i{display:block;font-style:normal;font-size:40px}
+.place small{display:block;font-size:14px;font-weight:600;opacity:.75}
+.place.on{border-color:#ff5fa8}
+.big{min-height:60px;margin:6px;padding:10px 28px;border-radius:30px;font-size:22px;font-weight:700;box-shadow:0 5px 0 #0003}
+.green{background:#8ee53f}.red{background:#ffb4a8}.soft{background:#e6defc}
+#sure p{margin:6px 0;font-size:20px;font-weight:700}
+#goalList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;text-align:left}
+#goalList li{display:flex;gap:10px;align-items:center;min-height:56px;padding:6px 14px;border-radius:20px;background:#fff;font-size:20px;font-weight:700}
+#goalList li i{font-style:normal;font-size:30px}
+#goalList li span{flex:1}
+#goalList li.done{background:#d9f8c0}
+.how{font-size:17px;margin:12px 0 6px}
+#loading{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:linear-gradient(#8fd3ff,#fff3c4);font-size:28px;transition:opacity .35s}
+#loading.gone{opacity:0;pointer-events:none}
+#loading .sun{width:110px;height:110px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 18px #ffd23f55}
+#prize{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(#fff3c4cc,#24154888);font-weight:700;text-align:center}
+#prize div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 36px;border-radius:40px;background:#fff8e8;border:6px solid #ffd23f;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+#prize canvas{width:170px;height:170px}
+#prize b{font-size:32px}#prize span{font-size:20px}
+@keyframes pop{from{transform:scale(.2)}}
+#shelf{align-items:flex-end;padding:0 8px 8px;background:#24154855}
+#shelf .card{max-height:78%;padding:12px 16px 18px}
+.head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-12px;background:#fff8e8;z-index:1}
+.head h2{margin:0}
+#shelves h3{margin:10px 4px 6px;font-size:19px;text-align:left}
+#shelves .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+#shelves button{display:flex;flex-direction:column;align-items:center;min-height:104px;padding:6px 2px;border-radius:20px;background:#fff;box-shadow:0 4px 0 #0002;border:4px solid transparent;font-size:14px;font-weight:700;line-height:1.05}
+#shelves button canvas{width:64px;height:64px}
+#shelves button.on{border-color:#ff5fa8}
+#shelves button.secret{background:#e6defc}
+#shelves button.secret canvas{filter:brightness(0) opacity(.35)}
+.place canvas{display:block;width:120px;height:120px;margin:0 auto 6px;border-radius:18px;image-rendering:pixelated}
+.place{min-height:180px}
+#goalList li{cursor:pointer}
+#goalList li small{display:block;font-size:15px;font-weight:600;opacity:.75}
+#goalList li.pin{outline:4px solid #ff5fa8}
+.bubble{position:fixed;left:0;top:0;padding:3px 10px;border-radius:18px;background:#fffdf4e8;font-size:24px;line-height:1.2;color:#ff4f88;letter-spacing:1px;pointer-events:none;white-space:nowrap}
+.bubble svg{width:30px;height:30px;display:block}
+@media (max-height:620px){.side span{display:none}.side{width:58px;height:56px}}
+@media (max-width:620px){.round{width:54px;height:54px;font-size:26px}.round svg{width:30px;height:30px}#goalBtn span{font-size:15px}.block,#bag{width:58px;height:58px;border-radius:16px}#berries{top:74px}}
+/* A phone held upright. */
+@media (max-width:480px){
+#top{gap:7px;padding:8px}.round{width:50px;height:50px;font-size:24px}.round svg{width:28px;height:28px}
+#goalBtn{flex:1;min-width:0;max-width:none;min-height:50px;padding:4px 8px;gap:5px}#goalBtn b{font-size:22px}#goalBtn span{font-size:14px}.spacer{display:none}
+#side{top:70px}.side{width:62px;height:62px;font-size:12px}.side svg{width:32px;height:32px}
+#toast{left:10px;right:90px;width:auto;transform:translateY(-12px);top:112px;font-size:18px;padding:10px 14px}#toast.show{transform:none}
+#stick{width:130px;height:130px}#stick i{left:29px;top:29px}#jump{width:86px;height:86px}#remove{width:74px;height:74px}
+}
+/* A phone held sideways: thumbs in the bottom corners, blocks between them. */
+@media (max-height:500px){
+#top{padding:6px 8px}.round{width:50px;height:50px;font-size:24px}.round svg{width:28px;height:28px}#goalBtn{min-height:50px;font-size:16px}
+.block,#bag{width:52px;height:52px;border-radius:14px}#bar{padding-bottom:6px}
+#side{top:62px;right:8px;gap:6px}#berries{top:62px}
+#stick{left:10px;width:126px;height:126px}#stick i{left:27px;top:27px}
+#jump{right:14px;width:84px;height:84px}#remove{width:66px;height:66px;right:104px}#remove span{display:none}
+#toast{top:60px;font-size:18px}
+}

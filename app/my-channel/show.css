@@ -1,0 +1,29 @@
+@font-face{font-family:Fredoka;src:url(/shared/fonts/fredoka.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:18px 20px 48px;font:600 20px/1.4 Fredoka,system-ui,sans-serif;color:#fff;background:#1a1140 radial-gradient(circle at 80% 0,#b0246e,#1a1140 60%) fixed}
+body.still{overflow:hidden}header,main{max-width:1000px;margin:0 auto}header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+h1{margin:0;font-size:36px;line-height:1.1;text-shadow:0 4px 0 #0004}h2{margin:26px 0 10px;font-size:26px}h3{margin:10px 4px 2px;font-size:23px;line-height:1.2;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 18px;border:4px solid #fff;border-radius:24px;background:#fff6cc;color:#38245c;font:700 20px Fredoka,system-ui,sans-serif;text-decoration:none;text-align:center}
+.btn:active,.hero:active{transform:scale(.96)}button:disabled{opacity:.45}.btn.plain{background:#fff;border-color:#c9b6e8}
+.btn.go{background:linear-gradient(120deg,#d81b60,#e8590c);color:#fff;font-size:24px}.danger{background:#ffdbe4!important;border-color:#c2185b!important;color:#8a1030!important}
+.hero{display:flex;align-items:center;gap:20px;width:100%;min-height:132px;padding:18px 28px;border-radius:32px;border:5px solid #fff;background:linear-gradient(120deg,#d81b60,#e8590c);color:#fff;font:600 20px Fredoka,system-ui,sans-serif;text-align:left;box-shadow:0 10px 0 #0004}
+.hero b{display:block;font-size:34px;line-height:1.1}.dot{flex:none;font-size:62px;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.soft{font-size:21px;color:#ffd9ea}.small{margin:2px 4px;font-size:16px;color:#5f557a}
+.kept{min-height:1.4em;font-size:19px;color:#d8ffcf}.kept.bad{color:#ffd0de}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:30px;align-items:start}
+.card{padding:12px 12px 16px;border-radius:26px;background:#fff;color:#38245c}
+.cover{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:700 18px Fredoka,system-ui,sans-serif}
+.art{position:relative;height:200px;border-radius:18px;overflow:hidden;background:#efe8fb}.art img{display:block;width:100%;height:100%;object-fit:contain}.blank{display:grid;place-items:center;height:100%;font-size:80px}
+.tri{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;display:grid;place-items:center;border-radius:50%;background:#e0103fe6;color:#fff;font-size:32px;border:4px solid #fff}
+label.title{display:block;font-size:22px}input{display:block;width:100%;min-height:52px;margin:6px 0 0;padding:10px 14px;font:600 20px Fredoka,system-ui,sans-serif;border:3px solid #c9b6e8;border-radius:16px;background:#fff;color:#38245c}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.scene,.thing{min-width:0;padding:10px;border-radius:22px;background:#fff;color:#38245c;overflow-wrap:anywhere}
+.scene .art{height:150px;margin-bottom:6px}.scene b{display:block}.scene input{font-size:18px}.pickfront{width:100%;margin-top:8px;font-size:18px}.pickfront[aria-pressed=true]{background:#ffd21f}
+.tools{display:flex;gap:8px;margin-top:8px}.round{flex:1;min-width:52px;min-height:52px;border:0;border-radius:26px;background:#f0eaff;color:#38245c;font:700 20px Fredoka,system-ui,sans-serif}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.tray .soft{grid-column:1/-1}.thing .art{height:120px;margin-bottom:6px}.thing .blank,.scene .blank{font-size:54px}.thing .round{width:100%;margin-top:6px}
+#stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#0e0824}
+#frame{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:14px}#frame img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}#frame .blank{font-size:140px}
+#frame .in{animation:in .5s ease-out}@keyframes in{from{opacity:0;transform:scale(1.08)}}
+#words{flex:none;max-height:34vh;overflow:auto;margin:0;padding:6px 20px;text-align:center;font-size:26px;white-space:pre-wrap;overflow-wrap:anywhere}#words.huge{font-size:42px;color:#ffd21f}
+.bar{flex:none;display:flex;justify-content:center;gap:14px;padding:14px}.bar button{min-width:72px;min-height:64px;padding:0 18px;border:4px solid #fff;border-radius:32px;background:#38245c;color:#fff;font:700 24px Fredoka,system-ui,sans-serif}
+@media(max-width:620px){body{padding:12px 12px 40px}h1{font-size:27px}.hero{padding:16px;gap:14px;min-height:108px}.hero b{font-size:25px}.dot{font-size:46px}.btn{font-size:18px;padding:8px 12px}.bar{gap:8px}.bar button{min-width:60px;padding:0 12px;font-size:20px}#words.huge{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Channel</title><link rel="stylesheet" href="channel.css"></head>
+<body>
+<header><a class="btn" href="/index.html">🏠 Home</a><div class="brand"><h1 id="name">My Channel</h1><p id="fans"></p></div><button class="btn plain" id="rename" aria-label="Change my channel's name">✏️</button></header>
+<main>
+<p id="off" class="card note" hidden></p>
+<a id="record" class="hero" href="record.html"><span class="dot"></span><span><b>Record an episode</b><small>Video or just your voice</small></span></a>
+<div class="make">
+<a class="btn" href="/coloring/index.html">🖍️ A drawing</a>
+<button class="btn" id="pickBook">📖 A book I made</button>
+<a class="btn" href="/dress-to-impress/index.html">👗 An outfit</a>
+<a class="btn" href="/my-channel/index.html">🎬 A show</a>
+<button class="btn" id="write">💬 A message</button>
+</div>
+<div id="panel" class="card" hidden></div>
+<p id="said" role="status"></p>
+<section id="newsBox" hidden><h2>From your fans</h2><div id="news"></div></section>
+<section id="goingBox" hidden><h2>On its way</h2><div id="going" class="grid"></div></section>
+<section id="draftBox" hidden><h2>Drafts <small>only you can see these</small></h2><div id="drafts" class="grid"></div></section>
+<h2>On my channel</h2>
+<p id="none" hidden>Nothing yet. Your first episode goes here!</p>
+<div id="posts" class="grid"></div>
+<section id="wallBox" hidden><h2>Messages to the channel</h2><div id="wall" class="card"></div></section>
+</main>
+<div id="watch" class="veil" role="dialog" aria-modal="true" aria-label="My post" hidden><div class="sheet"><button class="btn plain close" id="shut">✕ Close</button><div id="show"></div></div></div>
+<script src="/reading/pictures.js"></script>
+<script src="/reading/legacy-art.js"></script>
+<script src="/book-maker/store.js"></script>
+<script src="/my-channel/craft.js"></script>
+<script src="pack.js"></script>
+<script src="tape.js"></script>
+<script src="channel.js"></script>
+</body></html>

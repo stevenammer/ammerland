@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/shared/saves.js"></script>
+<script src="/shared/parent-logic.js"></script>
+<script src="/shared/parent.js"></script>
+<script src="/shared/voice-player.js"></script>
+<script src="/shared/names.js"></script>
+<script src="/shared/art.js"></script>
+<script src="/shared/party.js"></script>
+<script src="/shared/wow.js"></script>
+<script src="/shared/coins.js"></script>
+<script src="/shared/jokes.js"></script>
+<script src="/shared/rewards.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>My Reading</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff6ea; --card: #fffdf9; --ink: #2b2148; --muted: #746d88; --border: #f1e3ce;
+    --primary: #b83f32; --primary-dark: #8e2f25;
+    --secondary: #177e76; --secondary-dark: #10645e;
+    --yellow: #ffc93c; --purple: #6546a2; --pink: #b93863; --green: #18734f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font: 500 17px/1.55 "Nunito", -apple-system, system-ui, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink); padding: 18px 14px 60px; max-width: 520px; margin: 0 auto; }
+  h1, .fun-title { font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; }
+  h1 { font-size: 27px; margin: 2px 0 4px; display: flex; align-items: center; gap: 8px; }
+  h1 .owl-avatar { flex: none; }
+  .tagline { color: var(--muted); font-size: 14px; margin: 0 0 14px; font-weight: 700; }
+  h2 { font-family: "Baloo 2", sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--purple); margin: 24px 0 8px; font-weight: 700; }
+  .bank { background: linear-gradient(135deg, var(--secondary), var(--secondary-dark)); color: #fff;
+    border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 8px 20px -8px rgba(31,154,144,.55); }
+  .bank .owl-avatar { flex: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.15)); }
+  .bank-main { flex: 1; min-width: 0; }
+  .bank-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+  .bank .pts { font-family: "Baloo 2", sans-serif; font-size: 32px; font-weight: 800; line-height: 1; display: inline-block; }
+  .bank .pts.pop { animation: ptsPop .5s ease; }
+  @keyframes ptsPop { 0% { transform: scale(1); } 35% { transform: scale(1.32); } 100% { transform: scale(1); } }
+  .bank .sub { opacity: .92; font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .streak-chip { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 99px;
+    background: rgba(255,255,255,.2); color: #fff; font-size: 12px; font-weight: 900; white-space: nowrap; }
+  .sound-toggle { flex: none; align-self: flex-start; border: 1px solid rgba(255,255,255,.55); border-radius: 99px;
+    padding: 6px 8px; color: #fff; background: rgba(0,0,0,.12); font: 800 12px/1 "Nunito", sans-serif; cursor: pointer; }
+  .bar { height: 13px; background: rgba(255,255,255,.3); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--yellow), #ffe28a, var(--yellow)); background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite; transition: width .5s ease; }
+  @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 14px; margin: 10px 0;
+    box-shadow: 0 2px 0 var(--border); }
+  .book { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    position: relative; padding-left: 20px; overflow: hidden; }
+  .book::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px;
+    background: var(--stripe, var(--primary)); border-radius: 3px 0 0 3px; }
+  .book .meta { color: var(--muted); font-size: 13px; font-weight: 700; }
+  .book-icon { font-size: 18px; margin-right: 4px; }
+  .book button, .add { border: 0; background: var(--primary); color: #fff; font: inherit; font-weight: 800;
+    font-family: "Baloo 2", sans-serif; border-radius: 99px; padding: 10px 16px; cursor: pointer; flex: none;
+    box-shadow: 0 3px 0 var(--primary-dark); transition: transform .1s ease, box-shadow .1s ease; }
+  .book button:active, .add:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-dark); }
+  .book.read button { background: #f0e9fb; color: var(--purple); box-shadow: none; }
+  .book-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; flex: none; }
+  .starter-books { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; margin:8px 0 18px; }
+  .starter-book { display:grid; grid-template-columns:88px minmax(0,1fr); gap:11px; align-items:center; padding:12px; }
+  .starter-book img { display:block; width:88px; height:118px; object-fit:contain; border-radius:8px; }
+  .starter-book h3 { margin:0; font:800 17px/1.15 "Baloo 2",sans-serif; overflow-wrap:anywhere; }
+  .starter-book .meta { color:var(--muted); font-size:12px; font-weight:700; margin:5px 0; }
+  .starter-book-actions { display:grid; gap:7px; grid-template-columns:1fr; }
+  .starter-book-actions button { min-height:44px; border:0; border-radius:99px; padding:8px 10px; background:var(--secondary); color:#fff; font:800 14px/1.1 "Baloo 2",sans-serif; cursor:pointer; }
+  .starter-book-actions button.secondary { background:#f0e9fb; color:var(--purple); }
+  .starter-status { min-height:1.4em; }
+  .read-along { display: inline-flex; justify-content: center; align-items: center; border: 2px solid var(--secondary);
+    border-radius: 99px; padding: 7px 12px; background: #fff; color: var(--secondary-dark); font: 800 13px/1 "Baloo 2", sans-serif;
+    text-decoration: none; white-space: nowrap; }
+  .read-along:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .reward { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .reward.locked { opacity: .5; }
+  .reward .cost { font-weight: 800; color: var(--secondary-dark); font-family: "Baloo 2", sans-serif; }
+  .reward.affordable { border-color: var(--yellow); animation: readyGlow 1.8s ease-in-out infinite; }
+  .reward.affordable .cost { color: var(--green); }
+  @keyframes readyGlow { 0%, 100% { box-shadow: 0 2px 0 var(--border); } 50% { box-shadow: 0 2px 12px -1px rgba(255,201,60,.7); } }
+  .tabs { display: flex; gap: 8px; margin: 16px 0; }
+  .tabs button { flex: 1; border: 2px solid var(--border); background: var(--card); font: inherit; font-weight: 800;
+    font-family: "Baloo 2", sans-serif; border-radius: 99px; padding: 11px; cursor: pointer; color: var(--muted);
+    transition: transform .1s ease; }
+  .tabs button:active { transform: scale(.96); }
+  .tabs button.on { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 0 var(--primary-dark); }
+  .hidden { display: none; }
+  input, select, textarea { font: inherit; padding: 10px; border: 2px solid var(--border); border-radius: 12px;
+    width: 100%; background: #fff; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--secondary); }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 3px; font-weight: 700; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  .add { background: var(--green); box-shadow: 0 3px 0 #2c8a63; width: 100%; margin-top: 12px; }
+  .del { background: none; border: 0; color: var(--pink); font-size: 13px; cursor: pointer; font-weight: 700; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) scale(.9);
+    background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 99px; font-weight: 800;
+    font-family: "Baloo 2", sans-serif; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+    box-shadow: 0 6px 18px -4px rgba(43,33,72,.5); }
+  .toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .formula { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .uploadStatus { min-height: 1.5em; color: var(--muted); font-size: 14px; margin: 8px 0 0; font-weight: 700; }
+  .uploadStatus.error { color: var(--primary-dark); }
+  .upload-choice { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 10px 11px;
+    border: 2px solid var(--border); border-radius: 12px; background: #fffaf3; color: var(--ink); font-size: 14px; }
+  .upload-choice input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--secondary); }
+  .privacy-note { color: var(--secondary-dark); font-size: 12px; font-weight: 800; margin: 10px 0 0; }
+  #appShell { display: none; }
+  #pinGate { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+  #pinGate .card { width: min(100%, 380px); text-align: center; }
+  #pinGate button { border: 0; background: var(--primary); color: #fff; font: inherit; font-weight: 800;
+    font-family: "Baloo 2", sans-serif; border-radius: 99px; padding: 11px 16px; margin-top: 10px; width: 100%;
+    box-shadow: 0 3px 0 var(--primary-dark); cursor: pointer; }
+  #pinError { color: var(--primary-dark); min-height: 1.5em; font-size: 14px; font-weight: 700; }
+  .confetti-piece { position: fixed; top: 0; width: 9px; height: 15px; border-radius: 2px; pointer-events: none;
+    z-index: 90; animation: confettiFall 1.7s ease-in forwards; }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(340px) rotate(420deg); opacity: 0; }
+  }
+  .bookshelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); align-items: end; gap: 7px;
+    min-height: 100px; padding: 12px 10px 15px; border: 2px solid var(--border); border-radius: 16px;
+    background: linear-gradient(to bottom, #fffdf9 0 83%, #bb7b4c 83% 89%, #8c5232 89% 100%); }
+  .shelf-book { --stripe: var(--primary); min-height: 132px; padding: 8px 5px; display: flex; flex-direction: column;
+    justify-content: space-between; border: 2px solid var(--stripe); border-bottom-width: 5px; border-radius: 8px 8px 2px 2px;
+    background: linear-gradient(135deg, #fff 0 10%, #fff8ed 10% 100%);
+    box-shadow: inset 5px 0 0 rgba(255,255,255,.65), 2px 3px 0 rgba(43,33,72,.14); color: var(--ink); }
+  .shelf-book b { font: 800 14px/1.05 "Baloo 2", sans-serif; overflow-wrap: anywhere; }
+  .shelf-book .meta { color: var(--ink); font-size: 10px; line-height: 1.15; font-weight: 800; }
+  .retake-quiz { margin-top: 6px; border: 0; border-radius: 99px; padding: 5px 9px; background: var(--purple); color: #fff;
+    font: 800 10px/1 "Baloo 2", sans-serif; cursor: pointer; align-self: flex-start; }
+  .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .badge { min-height: 92px; padding: 10px; border: 2px solid var(--border); border-radius: 15px; background: var(--card); }
+  .badge.locked { opacity: .58; filter: grayscale(.65); }
+  .badge .badge-icon { font-size: 24px; line-height: 1; }
+  .badge b { display: block; margin-top: 4px; font: 800 15px/1.1 "Baloo 2", sans-serif; }
+  .badge small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .adventure-card { display: flex; align-items: center; gap: 10px; border-color: #d9c8ee; background: #faf7ff; }
+  .adventure-card > div { flex: 1; min-width: 0; }
+  .adventure-card b { font-family: "Baloo 2", sans-serif; font-size: 17px; }
+  .adventure-card p { margin: 1px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; line-height: 1.25; }
+  .adventure-button { border: 0; border-radius: 99px; padding: 9px 12px; background: var(--purple); color: #fff; font: 800 14px/1 "Baloo 2", sans-serif; cursor: pointer; }
+  .book.next-adventure { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(101,70,162,.18), 0 3px 0 #d9c8ee; }
+  .book.next-adventure::after { content: "Next adventure!"; position: absolute; top: 7px; right: 10px; color: var(--purple); font: 800 11px/1 "Baloo 2", sans-serif; }
+  .reflection-mark { display: block; margin-top: 5px; color: var(--purple); font-size: 10px; font-weight: 800; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; }
+  .parent-note { color: var(--muted); font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+  .level-trend { display: grid; gap: 8px; }
+  .level-entry { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 12px; background: #fffaf3; }
+  .level-entry b { font-size: 14px; line-height: 1.2; }
+  .level-entry small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+  .level-chip { flex: none; border-radius: 99px; padding: 4px 8px; color: #fff; background: var(--purple); font: 800 12px/1 "Baloo 2", sans-serif; white-space: nowrap; }
+  .level-chip.grade { background: var(--secondary); }
+  .goals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .goals-grid label { margin-top: 0; }
+  .quiet-button, .file-button { display: inline-flex; justify-content: center; align-items: center; border: 2px solid var(--secondary); border-radius: 99px; padding: 9px 12px; background: #fff; color: var(--secondary-dark); font: 800 14px/1 "Baloo 2", sans-serif; cursor: pointer; }
+  .file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .backup-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .backup-status.error { color: var(--primary-dark); }
+  .book-job-status { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .book-job-status.error { color: var(--primary-dark); }
+  .job-candidate { padding: 10px; margin: 8px 0; border: 2px solid var(--border); border-radius: 12px; background: #fffaf3; }
+  .job-candidate b { display: block; font-family: "Baloo 2", sans-serif; }
+  .job-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .job-links a { color: var(--secondary-dark); font-size: 12px; font-weight: 800; }
+  .reflection-dialog { position: fixed; inset: 0; z-index: 55; display: flex; align-items: center; padding: 16px; background: rgba(43,33,72,.58); }
+  .reflection-dialog .card { width: min(100%, 440px); max-height: calc(100dvh - 112px); overflow: auto; margin: auto; box-shadow: 0 10px 32px rgba(43,33,72,.28); }
+  .feeling-options { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .feeling-option { border: 2px solid var(--border); border-radius: 99px; padding: 7px 10px; background: #fff; color: var(--ink); font: 800 13px/1 "Nunito", sans-serif; cursor: pointer; }
+  .feeling-option.on { border-color: var(--purple); background: #f0e9fb; color: var(--purple); }
+  .reflection-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .reflection-actions .add { flex: 1; margin-top: 0; }
+  .skip-reflection { border: 0; background: none; color: var(--muted); font: 800 13px/1 "Nunito", sans-serif; cursor: pointer; padding: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .quiz-question:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+  @media (max-width: 420px) {
+    .book.has-reader { align-items: stretch; flex-direction: column; }
+    .book.has-reader .book-actions { flex-direction: row; }
+    .book.has-reader .book-actions > * { flex: 1; }
+  }
+</style>
+<script src="/shared/image-input.js"></script>
+<script src="extract.js"></script>
+<script src="library.js"></script>
+<script src="starter-books.js"></script>
+<script src="/shared/speech.js"></script>
+<script>
+(function(){var p=new URLSearchParams(location.search).get("kid");
+ if(p){try{localStorage.setItem("kid.name",p)}catch(e){}}
+ var n="";try{n=localStorage.getItem("kid.name")||""}catch(e){}
+ if(n){document.addEventListener("DOMContentLoaded",function(){
+   document.querySelectorAll("h1").forEach(function(h){h.textContent=h.textContent.replace(/Kid('|&#39;)?s?/i,n+"'s")});
+   if(document.title)document.title=document.title.replace(/Kid('|&#39;)?s?/i,n+"'s");
+ });}
+})();
+</script>
+<link rel="stylesheet" href="library-look.css">
+<script src="/spell/spell.js"></script>
+<style>#kid-spell-host{display:none!important}</style>
+</head>
+<body>
+<script>
+window.owlSVG = function (mood, size) {
+  size = size || 56;
+  var smile = mood === "soft"
+    ? '<path d="M23 37 Q28 39 33 37" stroke="#2b2148" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    : '<path d="M21 35 Q28 44 35 35" stroke="#2b2148" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  var wings = mood === "cheer"
+    ? '<path d="M8 30 Q1 16 10 10" stroke="#e1543f" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M48 30 Q55 16 46 10" stroke="#e1543f" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    : '<ellipse cx="10" cy="34" rx="6" ry="10" fill="#e1543f" transform="rotate(-12 10 34)"/>' +
+      '<ellipse cx="46" cy="34" rx="6" ry="10" fill="#e1543f" transform="rotate(12 46 34)"/>';
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 56 56" aria-hidden="true">' +
+    wings +
+    '<ellipse cx="28" cy="30" rx="19" ry="20" fill="#ff8f59"/>' +
+    '<path d="M10 16 L17 6 L21 17Z" fill="#e1543f"/><path d="M46 16 L39 6 L35 17Z" fill="#e1543f"/>' +
+    '<circle cx="19" cy="27" r="9" fill="#fff"/><circle cx="37" cy="27" r="9" fill="#fff"/>' +
+    '<circle cx="19" cy="28" r="4.2" fill="#2b2148"/><circle cx="37" cy="28" r="4.2" fill="#2b2148"/>' +
+    '<circle cx="20.5" cy="26.5" r="1.3" fill="#fff"/><circle cx="38.5" cy="26.5" r="1.3" fill="#fff"/>' +
+    '<path d="M25 33 L28 38 L31 33Z" fill="#ffc93c"/>' + smile +
+    '</svg>';
+};
+window.confettiBurst = function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors = ["#ff6f59", "#2fbfb3", "#ffc93c", "#8e7cc3", "#ff8fb1", "#3fb27f"];
+  var cx = window.innerWidth / 2;
+  for (var i = 0; i < 30; i++) {
+    var el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = (cx + (Math.random() * 220 - 110)) + "px";
+    el.style.background = colors[i % colors.length];
+    el.style.transform = "rotate(" + Math.floor(Math.random() * 360) + "deg)";
+    el.style.animationDelay = (Math.random() * 0.2) + "s";
+    document.body.appendChild(el);
+    (function (node) { setTimeout(function () { node.remove(); }, 2200); })(el);
+  }
+};
+</script>
+  <div id="pinGate"><div class="card">
+    <div class="owl-avatar" id="pinOwl" style="margin-bottom:8px"></div>
+    <h1 id="pinHeading">Grown-up setup</h1>
+    <p id="pinHelp">Choose a PIN to open My reading app on this browser.</p>
+    <label class="sr-only" for="pinInput">PIN</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <label class="sr-only" for="pinConfirm">Confirm PIN</label><input id="pinConfirm" type="password" inputmode="numeric" autocomplete="off" placeholder="Confirm PIN">
+    <div id="pinError" aria-live="polite"></div><button id="pinButton" type="button">Set PIN</button>
+  </div></div>
+  <div id="appShell">
+  <h1><span class="owl-avatar" id="headerOwl"></span> My reading</h1>
+  <p class="tagline">Every book is a new adventure!</p>
+
+  <div class="bank">
+    <span class="owl-avatar" id="bankOwl"></span>
+    <div class="bank-main">
+      <div class="bank-line"><span><span class="pts" id="pts" aria-live="polite">0</span> points</span><span class="streak-chip" id="streakSummary">🌱 Start a reading streak</span></div>
+      <div class="sub" id="nextReward">Add a reward to aim for</div>
+      <div class="bar"><i id="barFill" style="width:0%"></i></div>
+    </div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sounds on</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Reading app sections">
+    <button id="tabKid" class="on" type="button" role="tab" aria-selected="true" aria-controls="kid">Read</button>
+    <button id="tabSpell" type="button" role="tab" aria-selected="false" aria-controls="spell">Spell it</button>
+    <button id="tabParent" type="button" role="tab" aria-selected="false" aria-controls="parent">Grown-up</button>
+  </div>
+
+  
+  <div id="kid" role="tabpanel" aria-labelledby="tabKid">
+    <a href="/reading/stories.html" style="display:block;margin:10px 0;padding:16px;border-radius:22px;border:3px solid #38245c;background:#fff6cc;color:#38245c;font:800 19px system-ui;text-align:center;text-decoration:none">&#128218; Short stories</a>
+    <h2>Pick a book and read now</h2>
+    <div id="starterBooks" class="starter-books" aria-label="Original starter books">
+      <p id="starterBooksStatus" class="formula starter-status" role="status" aria-live="polite">Loading books…</p>
+    </div>
+    <h2>Books to read</h2>
+    <div class="card adventure-card">
+      <span aria-hidden="true" style="font-size:29px">🎲</span>
+      <div><b>Pick my next adventure</b><p id="adventureMessage" aria-live="polite">Let the book dice choose!</p></div>
+      <button class="adventure-button" id="pickAdventure" type="button">Surprise me</button>
+    </div>
+    <div id="toRead"></div>
+    <h2>Rewards</h2>
+    <div id="rewardsKid"></div>
+    <h2>Badge book</h2>
+    <div id="badges" class="badges" aria-live="polite"></div>
+    <h2>My bookshelf</h2>
+    <div id="doneList" class="bookshelf" aria-label="Finished books"></div>
+  </div>
+
+  
+  <div id="spell" class="hidden" role="tabpanel" aria-labelledby="tabSpell">
+    <h2>How do you spell it?</h2>
+    <div class="card">
+      <p>Say the word or type it the way it sounds. We'll find the real spelling.</p>
+      <form id="spellForm" style="display:flex;gap:8px;margin-top:8px">
+        <input id="spellInput" maxlength="40" placeholder="like it sounds…" autocomplete="off" style="flex:1">
+        <button class="adventure-button" id="spellMicButton" type="button" title="Say the word" hidden>🎤</button>
+        <button class="adventure-button" type="submit">Find it</button>
+      </form>
+    </div>
+    <div id="spellStatus" class="parent-note" aria-live="polite"></div>
+    <div id="spellResults"></div>
+  </div>
+
+  
+  <div id="parent" class="hidden" role="tabpanel" aria-labelledby="tabParent">
+    <h2>Reading level journey</h2>
+    <div class="card">
+      <p class="parent-note">Completed books in order. Parent-entered levels and Flesch-Kincaid grade estimates stay clearly separate.</p>
+      <div id="levelTrend" class="level-trend"></div>
+    </div>
+
+    <h2>Reading celebrations</h2>
+    <div class="card">
+      <p class="parent-note">Choose when these two badges are earned. First Book and Quiz Ace stay one-and-done.</p>
+      <div class="goals-grid">
+        <div><label for="goalExplorer">Book Explorer books</label><input id="goalExplorer" type="number" inputmode="numeric" min="2" max="100"></div>
+        <div><label for="goalStreak">Steady Reader days</label><input id="goalStreak" type="number" inputmode="numeric" min="2" max="365"></div>
+      </div>
+      <button class="add" id="saveGoals" type="button">Save badge goals</button>
+    </div>
+
+    <h2>Save progress</h2>
+    <div class="card">
+      <p class="parent-note">Save a private copy before switching devices or clearing browser data. It includes books, rewards, points, streaks, badges, quiz results, reflections, and badge goals. It never includes book photos or text.</p>
+      <div class="backup-actions">
+        <button class="quiet-button" id="exportProgress" type="button">Export progress</button>
+        <label class="file-button" for="importProgress">Import progress<input id="importProgress" type="file" accept="application/json,.json"></label>
+      </div>
+      <div class="backup-status" id="backupStatus" aria-live="polite"></div>
+    </div>
+
+    <h2>Add a book</h2>
+    <div class="card">
+      <label for="bTitle">Title</label>
+      <input id="bTitle" placeholder="Harry Potter and the Sorcerer's Stone">
+      <div class="row">
+        <div><label for="bPages">Pages</label><input id="bPages" type="number" inputmode="numeric" placeholder="309"></div>
+        <div><label for="bLevel">Reading level</label>
+          <select id="bLevel">
+            <option value="1">1 - early reader</option>
+            <option value="2">2</option>
+            <option value="3" selected>3 - chapter book</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6 - advanced</option>
+          </select>
+        </div>
+      </div>
+      <label for="bPoints">Points for this book (auto, edit if you want)</label>
+      <input id="bPoints" type="number" inputmode="numeric">
+      <div class="formula">Auto formula: pages^0.8 x (0.7 + level x 0.1) x 0.5. Harry Potter lands near 59, a 24-page early reader near 5.</div>
+      <button class="add" id="addBook" type="button">Add book</button>
+    </div>
+    <div id="parentBooks"></div>
+
+    <h2>Find a book · Ocean of PDF &amp; libraries</h2>
+    <div class="card" id="bookFinder">
+      <p class="formula" style="margin-top:0">Take a cover photo, or type what you know. Strong matches are added automatically; unclear editions need your choice. Searches include Ocean of PDF and library catalogs.</p>
+      <p class="privacy-note">This cover is sent privately to your computer and the cover recognition helper. Found books are stored privately for your devices; quizzes appear in the reading app.</p>
+      <label for="coverPhoto">Cover photo (optional)</label>
+      <input id="coverPhoto" type="file" accept="image/*" capture="environment">
+      <label for="findTitle">Title (optional)</label><input id="findTitle" placeholder="The book's title">
+      <label for="findAuthor">Author (optional)</label><input id="findAuthor" placeholder="Author name">
+      <p><a id="oceanBookSearch" class="quiet-button" href="#" target="_blank" rel="noopener noreferrer">Search Ocean of PDF</a></p>
+      <p class="formula">Open the book site directly, or use “Find this book” below to search all sources and prepare a matching PDF or EPUB for Read along.</p>
+      <label for="libraryUrls">Library catalog URLs (optional)</label>
+      <input id="libraryUrls" placeholder="https://library.example/search (comma separated)">
+      <label for="familyUploadToken">Family upload code</label>
+      <div class="row"><input id="familyUploadToken" type="password" autocomplete="off" placeholder="Ask your family computer setup"><button class="quiet-button" id="saveFamilyUploadToken" type="button">Save on this device</button></div>
+      <p class="formula">A family upload code is needed before sending a cover or book file to your private computer.</p>
+      <button class="add" id="findBookButton" type="button">Find this book</button>
+      <div class="backup-actions"><button class="quiet-button" id="exportBookJob" type="button">Copy access code</button><button class="quiet-button" id="importBookJob" type="button">Use access code</button></div>
+      <label for="jobChooser">Saved searches</label><select id="jobChooser"><option value="">No saved searches yet</option></select>
+      <div class="book-job-status" id="bookJobStatus" aria-live="polite"></div>
+      <div id="bookJobResults"></div>
+    </div>
+
+    <h2>Add a book</h2>
+    <div class="card">
+      <p class="formula" style="margin-top:0">Choose clear photos of the book pages, one PDF, EPUB, or Word DOCX. Page photos are read on this device. Check Make a reading quiz only if you also want a quiz.</p>
+      <label for="uploadTitle">Book title (optional)</label>
+      <input id="uploadTitle" placeholder="Enter a title, or leave blank">
+      <p class="formula" id="uploadTitleHelp">Leave it blank to save with a simple local name such as “My photo book 1.” No quiz or AI is needed to read along.</p>
+      <label for="bookUpload">Pages or book file</label>
+      <input id="bookUpload" type="file" accept="image/*,.heic,.heif,.tif,.tiff,.pdf,application/pdf,.epub,application/epub+zip,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+      <label for="pagesPerPhoto" id="pagesPerPhotoLabel" class="hidden">Real pages shown in each photo</label>
+      <select id="pagesPerPhoto" class="hidden">
+        <option value="1" selected>1 page per photo</option>
+        <option value="2">2 pages per photo (an open two-page spread)</option>
+      </select>
+      <label class="upload-choice" for="saveReaderCopy"><input id="saveReaderCopy" type="checkbox" checked><span><b>Save a copy for Read along</b><br>Full text stays in this browser's private on-device library.</span></label>
+      <label class="upload-choice" for="makeQuizChoice"><input id="makeQuizChoice" type="checkbox"><span><b>Also make a reading quiz</b><br>Optional. Only selected short passages are sent to the quiz helper.</span></label>
+      <label class="upload-choice" for="computerUpload"><input id="computerUpload" type="checkbox"><span><b>Let the family computer handle this upload</b><br>The original PDF, EPUB, DOCX, or photos upload privately to your family computer, where local OCR can read pages. The computer needs to be awake. Leave this off to process on this device.</span></label>
+      <p class="privacy-note">Originals leave this device only when you choose the family-computer upload. Selected text goes to the configured quiz helper if you choose a quiz. A dictionary lookup sends only the tapped word. DOCX imports text, not its images or layout.</p>
+      <button class="add" id="makeQuiz" type="button">Save for Read along</button>
+      <div id="uploadStatus" class="uploadStatus" aria-live="polite"></div>
+    </div>
+
+    <h2>Rewards ladder</h2>
+    <div class="card">
+      <div class="row">
+        <div style="flex:2"><label for="rName">Reward</label><input id="rName" placeholder="Pick the movie for family night"></div>
+        <div><label for="rCost">Costs</label><input id="rCost" type="number" inputmode="numeric" placeholder="20"></div>
+      </div>
+      <p class="parent-note">The app can't add screen time or hand out rewards: when one is earned, you give it. The starter 30-minute reward costs 20 points—about 4–10 typical 2–5 point books. Change it anytime to fit your family.</p>
+      <button class="add" id="addReward" type="button">Add reward</button>
+    </div>
+    <div id="parentRewards"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var K_BOOKS = "kid.reading.books.v1";
+  var K_REWARDS = "kid.reading.rewards.v1";
+  var K_STATE = "kid.reading.state.v1";
+  var K_SOUND = "kid.reading.sound-muted.v1";
+  var K_GOALS = "kid.reading.goals.v1";
+  var readerBookKeys = {};
+
+  function load(k, f) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function pointsFor(pages, level) {
+    pages = Math.max(1, Number(pages) || 1); level = Math.max(1, Number(level) || 1);
+    return Math.max(1, Math.round(Math.pow(pages, 0.8) * (0.7 + level * 0.1) * 0.5));
+  }
+
+  var books = load(K_BOOKS, []);
+  var DEFAULT_REWARD_NAME = "30 minutes of extra screen time";
+  var DEFAULT_REWARD_COST = 20;
+  function starterRewards() { return [{ id: uid(), name: "30 more minutes of screen time, if a grown-up says yes", cost: DEFAULT_REWARD_COST }]; }
+  function untouchedLegacyRewardLadder(value) {
+    return Array.isArray(value) && value.length === 1 && value[0] &&
+      value[0].name === DEFAULT_REWARD_NAME && Number(value[0].cost) === 300;
+  }
+  var rewards = load(K_REWARDS, null);
+  if (!Array.isArray(rewards)) rewards = starterRewards();
+  if (untouchedLegacyRewardLadder(rewards)) { rewards[0].cost = DEFAULT_REWARD_COST; save(K_REWARDS, rewards); }
+  function localDateKey(date) {
+    date = date || new Date();
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+  function daysBetween(earlier, later) {
+    var a = /^\d{4}-\d\d-\d\d$/.test(earlier || "") ? earlier.split("-") : null;
+    var b = /^\d{4}-\d\d-\d\d$/.test(later || "") ? later.split("-") : null;
+    if (!a || !b) return null;
+    return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+  }
+  function normalizeState(value) {
+    value = value && typeof value === "object" ? value : {};
+    var activity = value.activity && typeof value.activity === "object" ? value.activity : {};
+    return {
+      points: Math.max(0, Number(value.points) || 0),
+      readIds: Array.isArray(value.readIds) ? value.readIds : [],
+      claimed: Array.isArray(value.claimed) ? value.claimed : [],
+      activity: {
+        lastActiveDate: /^\d{4}-\d\d-\d\d$/.test(activity.lastActiveDate || "") ? activity.lastActiveDate : "",
+        currentStreak: Math.max(0, Number(activity.currentStreak) || 0),
+        longestStreak: Math.max(0, Number(activity.longestStreak) || 0)
+      },
+      completed: value.completed && typeof value.completed === "object" ? value.completed : {},
+      quizResults: value.quizResults && typeof value.quizResults === "object" ? value.quizResults : {},
+      badgeIds: Array.isArray(value.badgeIds) ? value.badgeIds : []
+    };
+  }
+  function wholeInRange(value, fallback, min, max) {
+    value = Number(value);
+    return Number.isFinite(value) && Math.floor(value) === value && value >= min && value <= max ? value : fallback;
+  }
+  function normalizeGoals(value) {
+    value = value && typeof value === "object" ? value : {};
+    return {
+      explorerBooks: wholeInRange(value.explorerBooks, 5, 2, 100),
+      streakDays: wholeInRange(value.streakDays, 7, 2, 365)
+    };
+  }
+  var state = normalizeState(load(K_STATE, { points: 0, readIds: [], claimed: [] }));
+  function pristineFakeStarter(book) {
+    if (!book || Object.keys(book).sort().join(",") !== "id,level,pages,points,title") return false;
+    return typeof book.id === "string" && /^[a-z0-9]+$/i.test(book.id) && book.title === "Sample: Frog and Toad" &&
+      Number(book.pages) === 64 && Number(book.level) === 2 && Number(book.points) === pointsFor(64, 2) &&
+      state.readIds.indexOf(book.id) === -1 && !state.completed[book.id] && !state.quizResults[book.id];
+  }
+  if (books.length === 1 && pristineFakeStarter(books[0])) { books = []; save(K_BOOKS, books); }
+  var soundMuted = load(K_SOUND, false) === true;
+  var goals = normalizeGoals(load(K_GOALS, { explorerBooks: 5, streakDays: 7 }));
+  var nextAdventureId = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  $("headerOwl").innerHTML = window.owlSVG("happy", 34);
+  $("bankOwl").innerHTML = window.owlSVG("happy", 46);
+  var toastT;
+  function toast(m) {
+    var t = $("toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function setSoundToggle() {
+    var button = $("soundToggle");
+    button.textContent = soundMuted ? "🔇 Sounds off" : "🔊 Sounds on";
+    button.setAttribute("aria-pressed", String(!soundMuted));
+    button.setAttribute("aria-label", soundMuted ? "Sounds are off. Turn sounds on" : "Sounds are on. Turn sounds off");
+  }
+  function playTones(notes) {
+    if (soundMuted || localStorage.getItem("wow.muted") === "1" || !window.AudioContext && !window.webkitAudioContext) return;
+    var Context = window.AudioContext || window.webkitAudioContext, audio;
+    try {
+      audio = window.__kidReadingAudio || new Context(); window.__kidReadingAudio = audio;
+      if (audio.state === "suspended") audio.resume();
+      var start = audio.currentTime;
+      notes.forEach(function (note) {
+        var oscillator = audio.createOscillator(), gain = audio.createGain();
+        oscillator.type = "sine"; oscillator.frequency.value = note[0];
+        gain.gain.setValueAtTime(0.0001, start + note[1]);
+        gain.gain.exponentialRampToValueAtTime(0.08, start + note[1] + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + note[1] + note[2]);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(start + note[1]); oscillator.stop(start + note[1] + note[2] + 0.02);
+      });
+    } catch (e) {}
+  }
+  function correctChime() { playTones([[659.25, 0, .16], [783.99, .11, .23]]); }
+  function passingFanfare() { playTones([[523.25, 0, .13], [659.25, .12, .13], [783.99, .24, .13], [1046.5, .36, .32]]); }
+  $("soundToggle").onclick = function () { soundMuted = !soundMuted; save(K_SOUND, soundMuted); setSoundToggle(); };
+  setSoundToggle();
+
+  var QUIZZES = {};
+  var STARTER_BOOKS = [];
+  function normTitle(t) { return String(t).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  fetch("quizzes.json").then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (q) { QUIZZES = Object.assign({}, q || {}, QUIZZES); renderAll(); }).catch(function () {});
+  function loadUploadedQuizzes() {
+    return fetch("/.netlify/functions/list-books").then(function (r) { return r.ok ? r.json() : { books: [] }; })
+      .then(function (data) {
+        (data.books || []).forEach(function (quiz) { if (quiz && quiz.title) QUIZZES[normTitle(quiz.title)] = quiz; });
+        renderAll();
+      }).catch(function () {});
+  }
+  loadUploadedQuizzes();
+  function quizFor(title) {
+    var n = normTitle(title);
+    if (QUIZZES[n]) return QUIZZES[n];
+    for (var k in QUIZZES) { if (n.indexOf(k) === 0 || k.indexOf(n) === 0) return QUIZZES[k]; }
+    return null;
+  }
+  window.KidQuizShelf = {
+    has: function (title) { return !!quizFor(title); },
+    add: function (title, quiz) { QUIZZES[normTitle(title)] = quiz; renderAll(); },
+    read: function (title) { return books.some(function (b) { return normTitle(b.title) === normTitle(title) && state.readIds.indexOf(b.id) !== -1; }); }
+  };
+  function syncSourceBooks() {
+    for (var key in QUIZZES) {
+      var quiz = QUIZZES[key];
+      if (!quiz || !quiz.title || typeof quiz.points !== "number") continue;
+      if (quiz.sourceStarter && quiz.starterId) {
+        var starterId = "starter-" + quiz.starterId, starterBook = null;
+        books.forEach(function (book) { if (book.id === starterId) starterBook = book; });
+        if (starterBook) { starterBook.points = quiz.points; starterBook.wordCount = quiz.wordCount; }
+        else books.push({ id: starterId, title: quiz.title, pages: quiz.pages || 1, level: 3, points: quiz.points,
+          wordCount: quiz.wordCount, sourceStarter: true, starterId: quiz.starterId });
+        continue;
+      }
+      var found = null, normalized = normTitle(quiz.title);
+      books.forEach(function (book) { if (normTitle(book.title) === normalized) found = book; });
+      if (found) {
+        found.points = quiz.points; found.wordCount = quiz.wordCount; found.gradeLevel = quiz.gradeLevel;
+      } else {
+        books.push({ id: uid(), title: quiz.title, pages: null, level: quiz.gradeLevel,
+          points: quiz.points, wordCount: quiz.wordCount, gradeLevel: quiz.gradeLevel, sourceQuiz: true });
+      }
+    }
+    save(K_BOOKS, books);
+  }
+  function registerStarterBooks(packs) {
+    STARTER_BOOKS = packs;
+    packs.forEach(function (pack) {
+      pack.libraryTitle = "EFFORT starter: " + pack.id;
+      var text = pack.sections.join("\n\n"), wordCount = window.KidExtract.wordsIn(text), pages = pack.sections.length;
+      var sourceQuiz = Object.assign({}, pack.quiz, { title: pack.title, points: pointsFor(pages, 3), wordCount: wordCount,
+        pages: pages, sourceStarter: true, starterId: pack.id });
+      QUIZZES[normTitle(pack.libraryTitle)] = sourceQuiz;
+      var roster = starterRosterBook(pack.id);
+      if (!roster) {
+        roster = { id: "starter-" + pack.id, title: pack.libraryTitle, displayTitle: pack.title, pages: pages, level: 3,
+          points: pointsFor(pages, 3), wordCount: wordCount, sourceStarter: true, starterId: pack.id };
+        books.push(roster);
+      }
+    });
+    save(K_BOOKS, books); renderStarterShelf(); renderAll();
+  }
+  window.KidStarterBooks.load().then(registerStarterBooks).catch(function () {
+    $("starterBooksStatus").textContent = "The starter books could not load. Check the connection and try again.";
+  });
+  var BADGES = [
+    { id: "first-book", icon: "📕", name: "First Book", detail: "Finish one book.", earned: function () { return state.readIds.length >= 1; } },
+    { id: "five-books", icon: "📚", name: "Book Explorer", detail: function () { return "Finish " + goals.explorerBooks + " books."; }, earned: function () { return state.readIds.length >= goals.explorerBooks; } },
+    { id: "quiz-ace", icon: "⭐", name: "Quiz Ace", detail: "Get every quiz answer right.", earned: function () {
+      return Object.keys(state.quizResults).some(function (id) { var result = state.quizResults[id]; return result && result.total > 0 && result.score === result.total; });
+    } },
+    { id: "steady-reader", icon: "🔥", name: "Steady Reader", detail: function () { return "Build a " + goals.streakDays + "-day reading streak."; }, earned: function () { return state.activity.longestStreak >= goals.streakDays; } }
+  ];
+  function earnBadges() {
+    var newBadges = [];
+    BADGES.forEach(function (badge) {
+      if (badge.earned() && state.badgeIds.indexOf(badge.id) === -1) { state.badgeIds.push(badge.id); newBadges.push(badge); }
+    });
+    return newBadges;
+  }
+  function markReadingDay() {
+    var today = localDateKey(), activity = state.activity, difference = daysBetween(activity.lastActiveDate, today);
+    if (activity.lastActiveDate === today) return;
+    activity.currentStreak = difference != null && difference > 0 && difference <= 2 ? activity.currentStreak + 1 : 1;
+    activity.longestStreak = Math.max(activity.longestStreak, activity.currentStreak);
+    activity.lastActiveDate = today;
+  }
+  function reflectionLabel(completed) {
+    var reflection = completed && completed.reflection;
+    if (!reflection || typeof reflection !== "object") return "";
+    var parts = [];
+    if (typeof reflection.feeling === "string" && reflection.feeling) parts.push(reflection.feeling);
+    if (typeof reflection.note === "string" && reflection.note) parts.push(reflection.note);
+    return parts.join(": ");
+  }
+  function showReflection(b) {
+    var wrap = document.createElement("div"), previousFocus = document.activeElement, feeling = "";
+    wrap.className = "reflection-dialog";
+    wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "reflectionHeading");
+    wrap.innerHTML = '<div class="card"><h2 id="reflectionHeading" style="margin-top:0;text-transform:none;letter-spacing:0;font-size:20px">A little thought about <span id="reflectionTitle"></span></h2><p class="parent-note">What was your favorite part? This is just for you, not a quiz.</p><div class="feeling-options" aria-label="Pick a feeling"><button class="feeling-option" type="button" data-feeling="funny">Funny</button><button class="feeling-option" type="button" data-feeling="exciting">Exciting</button><button class="feeling-option" type="button" data-feeling="sad">Sad</button><button class="feeling-option" type="button" data-feeling="surprising">Surprising</button></div><label for="reflectionNote">Or write a tiny note, if you want</label><textarea id="reflectionNote" rows="2" maxlength="160" placeholder="My favorite part was..."></textarea><div class="reflection-actions"><button class="skip-reflection" id="skipReflection" type="button">Skip for now</button><button class="add" id="saveReflection" type="button">Save my thought</button></div></div>';
+    wrap.querySelector("#reflectionTitle").textContent = displayBookTitle(b);
+    function close() { wrap.remove(); if (previousFocus && previousFocus.focus) previousFocus.focus(); }
+    Array.prototype.forEach.call(wrap.querySelectorAll("[data-feeling]"), function (button) {
+      button.onclick = function () {
+        feeling = feeling === button.getAttribute("data-feeling") ? "" : button.getAttribute("data-feeling");
+        Array.prototype.forEach.call(wrap.querySelectorAll("[data-feeling]"), function (choice) {
+          var selected = choice.getAttribute("data-feeling") === feeling;
+          choice.classList.toggle("on", selected); choice.setAttribute("aria-pressed", String(selected));
+        });
+      };
+      button.setAttribute("aria-pressed", "false");
+    });
+    wrap.querySelector("#skipReflection").onclick = close;
+    wrap.querySelector("#saveReflection").onclick = function () {
+      var note = wrap.querySelector("#reflectionNote").value.trim();
+      if (!feeling && !note) { close(); return; }
+      state.completed[b.id].reflection = { feeling: feeling, note: note };
+      save(K_STATE, state); renderAll(); toast("Your thought is saved!"); close();
+    };
+    wrap.onkeydown = function (event) {
+      if (event.key === "Escape") { event.preventDefault(); close(); return; }
+      if (event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(wrap.querySelectorAll('button:not([disabled]), textarea:not([disabled])'));
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.body.appendChild(wrap);
+    wrap.querySelector("#skipReflection").focus();
+  }
+  function bankBook(b, result) {
+    if (state.readIds.indexOf(b.id) !== -1) return;
+    markReadingDay();
+    state.readIds.push(b.id); state.points += b.points;
+    state.completed[b.id] = { completedDate: localDateKey() };
+    if (result && Number.isFinite(result.score) && Number.isFinite(result.total)) {
+      state.quizResults[b.id] = { score: result.score, total: result.total, completedDate: localDateKey() };
+    }
+    var newBadges = earnBadges(); save(K_STATE, state);
+    toast(newBadges.length ? "Badge earned: " + newBadges.map(function (badge) { return badge.name; }).join(", ") + "! +" + b.points + (b.points === 1 ? " point" : " points") : "+" + b.points + (b.points === 1 ? " point!" : " points!")); renderAll();
+    $("pts").classList.remove("pop"); void $("pts").offsetWidth; $("pts").classList.add("pop");
+    showReflection(b);
+  }
+  var STRIPE_COLORS = ["#ff6f59", "#2fbfb3", "#ffc93c", "#8e7cc3", "#ff8fb1", "#3fb27f"];
+  function stripeFor(title) {
+    var sum = 0; for (var i = 0; i < title.length; i++) sum += title.charCodeAt(i);
+    return STRIPE_COLORS[sum % STRIPE_COLORS.length];
+  }
+  function quizEsc(s) { return String(s).replace(/</g, "&lt;"); }
+  function runQuiz(b, quiz) {
+    var wrap = document.createElement("div");
+    var sameAs = quiz.sameAs && quiz.sameAs();
+    var alreadyRead = !!sameAs || state.readIds.indexOf(b.id) !== -1;
+    var previousFocus = document.activeElement;
+    wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Quiz for " + displayBookTitle(b));
+    wrap.style.cssText = "position:fixed;inset:0;background:#fff6eaf2;overflow:auto;padding:20px 20px 100px;z-index:50";
+    var versions = quiz.quizVersions || [quiz.questions];
+    var questions = versions[Math.floor(Math.random() * versions.length)] || quiz.questions;
+    var need = Math.max(1, Math.ceil(questions.length * 0.65));
+    var current = 0;
+    var picks = questions.map(function () { return null; });
+
+    function header(label) {
+      return '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' +
+        '<button id="qClose" type="button" aria-label="Close quiz" style="background:none;border:0;font-size:26px;line-height:1;' +
+        'color:var(--muted);cursor:pointer;padding:4px 10px;margin:-4px 0 0 -10px">&times;</button>' +
+        '<div style="color:var(--muted);font-weight:700;font-size:13px">' + label + '</div>' +
+        '<div style="width:34px"></div></div>';
+    }
+
+    function renderQuestion() {
+      var q = questions[current];
+      var html = '<div style="max-width:480px;margin:0 auto">' + header("Question " + (current + 1) + " of " + questions.length) +
+        '<h2 id="qQuestion" class="quiz-question" tabindex="-1" style="color:var(--purple);margin-top:0">' + quizEsc(displayBookTitle(b)) + '</h2>' +
+        '<fieldset class="card" style="margin-left:0;margin-right:0"><legend style="font-weight:800;padding:0 3px">' + quizEsc(q.q) + '</legend>';
+      q.choices.forEach(function (c, ci) {
+        html += '<label style="display:block;margin-top:8px;color:var(--ink)"><input type="radio" name="qcur" value="' + ci +
+          '" style="width:auto;margin-right:8px"' + (picks[current] === ci ? " checked" : "") + '>' + quizEsc(c) + '</label>';
+      });
+      html += '</fieldset><div class="row" style="margin-top:12px">' +
+        '<button id="qBack" type="button" style="background:#eee;color:#333;border:0;border-radius:10px;padding:12px"' +
+        (current === 0 ? " disabled" : "") + '>Back</button>' +
+        '<button class="add" id="qNext" type="button" style="margin-top:0">' +
+        (current === questions.length - 1 ? "Check my answers" : "Next") + '</button></div></div>';
+      wrap.innerHTML = html;
+      wrap.querySelector("#qClose").onclick = closeQuiz;
+      wrap.querySelector("#qBack").onclick = function () { current -= 1; renderQuestion(); };
+      Array.prototype.forEach.call(wrap.querySelectorAll('input[name="qcur"]'), function (input) {
+        input.onchange = function () { picks[current] = Number(input.value); };
+      });
+      wrap.querySelector("#qNext").onclick = function () {
+        if (picks[current] == null) { toast("Pick an answer first"); return; }
+        if (current < questions.length - 1) { current += 1; renderQuestion(); }
+        else renderResults();
+      };
+      wrap.querySelector("#qQuestion").focus();
+    }
+
+    function renderResults() {
+      var got = 0;
+      questions.forEach(function (q, qi) { if (picks[qi] === q.answer) got++; });
+      var passed = got >= need;
+      var html = '<div style="max-width:480px;margin:0 auto">' + header("Results") +
+        '<div style="text-align:center">' + window.owlSVG(passed ? "cheer" : "soft", 72) + '</div>' +
+        '<h2 id="qQuestion" class="quiz-question" tabindex="-1" style="color:var(--secondary-dark);margin-top:0;text-align:center;text-transform:none;letter-spacing:0;font-size:20px">' +
+        quizEsc(displayBookTitle(b)) + '</h2>';
+      questions.forEach(function (q, qi) {
+        var pick = picks[qi], correct = pick === q.answer;
+        html += '<div class="card" style="border-color:' + (correct ? "var(--green)" : "var(--pink)") + '">' +
+          '<b>' + (qi + 1) + '. ' + quizEsc(q.q) + '</b>';
+        q.choices.forEach(function (c, ci) {
+          var isCorrect = ci === q.answer, isPick = ci === pick;
+          var color = isCorrect ? "var(--green)" : (isPick ? "var(--primary-dark)" : "var(--ink)");
+          var mark = isCorrect ? " ✓" : (isPick ? " ✗" : "");
+          html += '<div style="margin-top:8px;color:' + color + ';font-weight:' + (isCorrect || isPick ? "800" : "500") + '">' +
+            quizEsc(c) + mark + '</div>';
+        });
+        var proof = q.evidence || q.evidenceQuote;
+        if (!correct && proof) html += '<p class="proof">The book says: ' + quizEsc(/[“"]/.test(proof) ? proof : '“' + proof + '”') + '</p>';
+        html += '</div>';
+      });
+      html += '<p style="text-align:center;font-weight:800;font-family:\'Baloo 2\',sans-serif;color:var(--secondary-dark);font-size:19px">Got ' + got + ' of ' + questions.length + ' right</p>';
+      html += passed
+        ? '<button class="add" id="qDone" type="button">' + (alreadyRead ? "🎉 Nice! Great practice!" : "🎉 Nice! Collect " + b.points + " points") + '</button>'
+        : '<p style="text-align:center;color:var(--muted);font-weight:700">' + (alreadyRead ? "Good practice! Try again anytime." : "Read it again and try later.") + '</p><button class="add" id="qDone" type="button">Close</button>';
+      html += '</div>';
+      wrap.innerHTML = html;
+      wrap.querySelector("#qClose").onclick = closeQuiz;
+      if (passed) window.confettiBurst();
+      if (passed) { try { window.KidRewards && KidRewards.done("reading", "quiz", { key: sameAs || b.id }); } catch (e) {} }
+      if (got) correctChime();
+      if (passed) setTimeout(passingFanfare, 160);
+      wrap.querySelector("#qDone").onclick = function () {
+        closeQuiz();
+        if (passed && !sameAs) { bankBook(b, { score: got, total: questions.length }); }
+      };
+      wrap.querySelector("#qQuestion").focus();
+    }
+
+    function closeQuiz() { wrap.remove(); if (previousFocus && previousFocus.focus) previousFocus.focus(); }
+    wrap.onkeydown = function (event) {
+      if (event.key === "Escape") { event.preventDefault(); closeQuiz(); return; }
+      if (event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(wrap.querySelectorAll('button:not([disabled]), input:not([disabled])'));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.body.appendChild(wrap);
+    renderQuestion();
+  }
+
+  function nextReward() {
+    var un = rewards.filter(function (r) { return state.claimed.indexOf(r.id) === -1; })
+                    .sort(function (a, b) { return a.cost - b.cost; });
+    return un[0] || null;
+  }
+
+  function displayBookTitle(book) { return book.displayTitle || book.title; }
+  function starterRosterBook(starterId) {
+    var result = null;
+    books.forEach(function (book) { if (book.sourceStarter && book.starterId === starterId) result = book; });
+    return result;
+  }
+  function renderStarterShelf() {
+    var shelf = $("starterBooks"), shelfStatus = $("starterBooksStatus");
+    shelf.innerHTML = "";
+    if (shelfStatus) shelf.appendChild(shelfStatus);
+    if (!STARTER_BOOKS.length) return;
+    STARTER_BOOKS.forEach(function (pack) {
+      var roster = starterRosterBook(pack.id), card = document.createElement("article");
+      if (!roster) return;
+      card.className = "card starter-book";
+      var cover = document.createElement("img"); cover.src = pack.coverPath; cover.alt = ""; cover.loading = "lazy";
+      card.appendChild(cover);
+      var details = document.createElement("div"), title = document.createElement("h3"), meta = document.createElement("p"), actions = document.createElement("div");
+      title.textContent = displayBookTitle(roster);
+      meta.className = "meta"; meta.textContent = pack.kind === "informational" ? "Science · " + roster.wordCount + " words" : "Story · " + roster.wordCount + " words";
+      actions.className = "starter-book-actions";
+      var read = document.createElement("button"); read.type = "button"; read.id = "starter-read-" + pack.id;
+      read.textContent = "📖 Read now";
+      read.onclick = async function () {
+        read.disabled = true; $("starterBooksStatus").textContent = "Opening " + displayBookTitle(roster) + "…";
+        try {
+          var saved = await window.KidLibrary.saveBook(pack.libraryTitle, "starter", pack.sections, {
+            starterId: pack.id, coverPath: pack.coverPath, displayTitle: displayBookTitle(roster)
+          });
+          ensureReaderBook(saved, pack.sections.length, pack.id); save(K_BOOKS, books); renderAll();
+          location.href = "reader.html?book=" + encodeURIComponent(saved.key);
+        } catch (error) {
+          $("starterBooksStatus").textContent = error.message || "This book could not be opened. Try again.";
+          read.disabled = false;
+        }
+      };
+      actions.appendChild(read);
+      var quizButton = document.createElement("button"); quizButton.type = "button"; quizButton.className = "secondary";
+      quizButton.id = "starter-quiz-" + pack.id; quizButton.textContent = state.readIds.indexOf(roster.id) >= 0 ? "Practice quiz" : "Take the quiz";
+      quizButton.onclick = function () { runQuiz(roster, QUIZZES[normTitle(pack.libraryTitle)]); };
+      actions.appendChild(quizButton);
+      actions.appendChild(renameButton(roster));
+      details.appendChild(title); details.appendChild(meta); details.appendChild(actions); card.appendChild(details); shelf.appendChild(card);
+    });
+    $("starterBooksStatus").textContent = "Original stories and science books. Choose Read now or try a quiz.";
+  }
+
+  function renameButton(book) {
+    var button = document.createElement("button"); button.type = "button"; button.className = "secondary";
+    button.textContent = "Rename"; button.setAttribute("aria-label", "Rename " + displayBookTitle(book));
+    button.onclick = function () { showRenameBook(book); };
+    return button;
+  }
+  function displayTitleTaken(value, book) {
+    var normalized = normTitle(value), rosterCollision = books.some(function (other) {
+      return other.id !== book.id && normTitle(displayBookTitle(other)) === normalized;
+    });
+    if (rosterCollision) return Promise.resolve(true);
+    return window.KidLibrary.listBooks().then(function (readerBooks) {
+      var ownKey = window.KidLibrary.keyForTitle(book.title);
+      return readerBooks.some(function (readerBook) {
+        return readerBook.key !== ownKey && normTitle(displayBookTitle(readerBook)) === normalized;
+      });
+    });
+  }
+  function showRenameBook(book) {
+    var wrap = document.createElement("div"), previousFocus = document.activeElement;
+    wrap.className = "reflection-dialog"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "renameBookHeading");
+    wrap.innerHTML = '<div class="card"><h2 id="renameBookHeading" style="margin-top:0;text-transform:none;letter-spacing:0;font-size:21px">Choose a name</h2><label for="renameBookInput">Book title</label><input id="renameBookInput" maxlength="100"><p id="renameBookStatus" class="uploadStatus" role="status" aria-live="polite"></p><div class="row"><button type="button" class="quiet-button" id="cancelRename">Cancel</button><button type="button" class="add" id="saveRename" style="margin-top:0">Save name</button></div></div>';
+    var input = wrap.querySelector("#renameBookInput"), status = wrap.querySelector("#renameBookStatus"), saveButton = wrap.querySelector("#saveRename");
+    input.value = displayBookTitle(book);
+    function close() { wrap.remove(); if (previousFocus && previousFocus.focus) previousFocus.focus(); }
+    wrap.querySelector("#cancelRename").onclick = close;
+    wrap.onkeydown = function (event) {
+      if (event.key === "Escape") { event.preventDefault(); close(); return; }
+      if (event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(wrap.querySelectorAll('button:not([disabled]),input:not([disabled])'));
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable[focusable.length - 1].focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) { event.preventDefault(); focusable[0].focus(); }
+    };
+    saveButton.onclick = async function () {
+      var name = input.value.trim();
+      if (!name || name.length > 100) { status.textContent = "Use a title from 1 to 100 characters."; return; }
+      saveButton.disabled = true;
+      try {
+        if (await displayTitleTaken(name, book)) { status.textContent = "That name is already used by another book. Try a different one."; saveButton.disabled = false; return; }
+        if (readerBookKeys[window.KidLibrary.keyForTitle(book.title)]) {
+          await window.KidLibrary.renameDisplayTitle(book.title, name);
+        }
+        book.displayTitle = name; save(K_BOOKS, books); close(); renderStarterShelf(); renderAll(); toast("Book renamed");
+      } catch (error) { status.textContent = error.message || "The title could not be saved. Try again."; saveButton.disabled = false; }
+    };
+    document.body.appendChild(wrap); input.focus(); input.select();
+  }
+
+  function renderBank() {
+    $("pts").textContent = state.points;
+    var streak = state.activity.currentStreak;
+    $("streakSummary").textContent = streak ? "🔥 " + streak + "-day streak" : "🌱 Start a reading streak";
+    $("streakSummary").setAttribute("title", "Finish a book on a new day to grow your streak. One rest day is okay.");
+    $("streakSummary").setAttribute("aria-label", streak ? streak + "-day reading streak. One rest day is okay." : "Start a reading streak by finishing a book.");
+    $("bankOwl").innerHTML = window.owlSVG(streak >= 7 ? "cheer" : "happy", 46);
+    var nr = nextReward();
+    if (!nr) { $("nextReward").textContent = "No rewards left to earn. Add more in Grown-up."; $("barFill").style.width = "100%"; return; }
+    $("nextReward").textContent = nr.cost <= state.points
+      ? "You can get: " + nr.name + " !"
+      : (nr.cost - state.points) + " more for: " + nr.name;
+    $("barFill").style.width = Math.min(100, Math.round(state.points / nr.cost * 100)) + "%";
+  }
+
+  function renderKid() {
+    var toRead = $("toRead"); toRead.innerHTML = "";
+    var done = $("doneList"); done.innerHTML = "";
+    if (nextAdventureId && state.readIds.indexOf(nextAdventureId) !== -1) nextAdventureId = "";
+    books.forEach(function (b) {
+      var read = state.readIds.indexOf(b.id) !== -1;
+      if (b.sourceStarter && !read) return; // shown once in the illustrated starter shelf above
+      var shownTitle = displayBookTitle(b);
+      var d = document.createElement("div");
+      d.style.setProperty("--stripe", stripeFor(shownTitle));
+      var hasGrade = b.gradeLevel != null && Number.isFinite(Number(b.gradeLevel));
+      var readingMeta = b.wordCount ? (b.wordCount.toLocaleString() + ' words' + (hasGrade ? ' · estimated text grade ' + b.gradeLevel : '')) : (b.pages + ' pages');
+      if (!read) {
+        d.className = "card book" + (b.id === nextAdventureId ? " next-adventure" : "");
+        d.setAttribute("data-book-id", b.id);
+        d.innerHTML = '<div><div><span class="book-icon">📖</span><b></b></div><div class="meta">' + readingMeta + ' · ' + b.points + ' points</div></div>';
+        d.querySelector("b").textContent = shownTitle;
+        var actions = document.createElement("div"); actions.className = "book-actions";
+        var readerKey = window.KidLibrary.keyForTitle(b.title);
+        if (readerBookKeys[readerKey]) {
+          d.classList.add("has-reader");
+          var readLink = document.createElement("a");
+          readLink.className = "read-along";
+          readLink.href = "reader.html?book=" + encodeURIComponent(readerKey);
+          readLink.textContent = "📖 Read along";
+          readLink.setAttribute("aria-label", "Read along with " + shownTitle);
+          actions.appendChild(readLink);
+        }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var quiz = quizFor(b.title);
+        btn.textContent = quiz ? "I read it, take the quiz" : "I read it";
+        btn.onclick = function () {
+          if (quiz) { runQuiz(b, quiz); return; }
+          if (!confirm('Did you finish "' + shownTitle + '"?')) return;
+          bankBook(b);
+        };
+        actions.appendChild(btn); actions.appendChild(renameButton(b)); d.appendChild(actions);
+        toRead.appendChild(d);
+      } else {
+        var completed = state.completed[b.id] || {}, completedDate = completed.completedDate || "Earlier reading adventure";
+        var reflection = reflectionLabel(completed);
+        d.className = "shelf-book";
+        d.setAttribute("aria-label", "Finished book: " + shownTitle + ". " + completedDate + (reflection ? ". Reflection: " + reflection : "") + ".");
+        d.innerHTML = '<b></b><div class="meta">✅ Finished<br>' + quizEsc(completedDate) + '</div>';
+        d.querySelector("b").textContent = shownTitle;
+        var finishedReaderKey = window.KidLibrary.keyForTitle(b.title);
+        if (readerBookKeys[finishedReaderKey]) {
+          var reread = document.createElement("a"); reread.className = "read-along"; reread.href = "reader.html?book=" + encodeURIComponent(finishedReaderKey) + "&restart=1"; reread.textContent = "📖 Read again"; reread.setAttribute("aria-label", "Read " + shownTitle + " again from the beginning"); d.appendChild(reread);
+        } else {
+          var noCopy = document.createElement("span"); noCopy.className = "meta"; noCopy.textContent = quizFor(b.title) ? "Original pages needed to read again" : "Read along copy not saved on this device"; d.appendChild(noCopy);
+        }
+        if (reflection) { var mark = document.createElement("span"); mark.className = "reflection-mark"; mark.title = reflection; mark.textContent = "💭 " + reflection; d.appendChild(mark); }
+        var retakeQuiz = quizFor(b.title);
+        if (retakeQuiz) {
+          var retakeBtn = document.createElement("button");
+          retakeBtn.type = "button"; retakeBtn.className = "retake-quiz";
+          retakeBtn.textContent = "🔁 Practice again";
+          retakeBtn.setAttribute("aria-label", "Practice the quiz for " + b.title + " again, just for fun");
+          retakeBtn.onclick = function () { runQuiz(b, retakeQuiz); };
+          d.appendChild(retakeBtn);
+        }
+        d.appendChild(renameButton(b));
+        done.appendChild(d);
+      }
+    });
+    if (!toRead.children.length) toRead.innerHTML = '<div class="card meta">All caught up. Ask a grown-up to add books.</div>';
+
+    var badgeList = $("badges"); badgeList.innerHTML = "";
+    BADGES.forEach(function (badge) {
+      var unlocked = state.badgeIds.indexOf(badge.id) !== -1, card = document.createElement("div");
+      var detail = typeof badge.detail === "function" ? badge.detail() : badge.detail;
+      card.className = "badge" + (unlocked ? "" : " locked");
+      card.setAttribute("aria-label", badge.name + ": " + (unlocked ? "earned" : "not earned") + ". " + detail);
+      card.innerHTML = '<div class="badge-icon" aria-hidden="true">' + badge.icon + '</div><b></b><small></small>';
+      card.querySelector("b").textContent = badge.name;
+      card.querySelector("small").textContent = unlocked ? "Earned! " + detail : detail;
+      badgeList.appendChild(card);
+    });
+    if (!done.children.length) done.innerHTML = '<div class="card meta" style="grid-column:1/-1">Your finished books will line up here like a trophy shelf.</div>';
+
+    var rk = $("rewardsKid"); rk.innerHTML = "";
+    rewards.forEach(function (r) {
+      var claimed = state.claimed.indexOf(r.id) !== -1;
+      var afford = state.points >= r.cost;
+      var d = document.createElement("div");
+      d.className = "card reward" + (claimed ? " locked" : afford ? " affordable" : "");
+      d.innerHTML = '<span>' + (claimed ? "✅ " : afford ? "🎁 " : "🔒 ") + '</span><span class="cost">' + (claimed ? "got it ✓" : r.cost + " pts") + '</span>';
+      d.querySelector("span").append(r.name);
+      if (!claimed && afford) {
+        d.style.cursor = "pointer";
+        d.onclick = function () {
+          if (!confirm("Trade " + r.cost + " points for: " + r.name + "?")) return;
+          state.points -= r.cost; state.claimed.push(r.id); save(K_REWARDS, rewards); save(K_STATE, state);
+          toast("Show a grown-up your ticket!"); renderAll();
+        };
+      }
+      rk.appendChild(d);
+    });
+  }
+
+  function renderParent() {
+    var trend = $("levelTrend"); trend.innerHTML = "";
+    var completedBooks = state.readIds.map(function (id) {
+      var book = books.filter(function (candidate) { return candidate.id === id; })[0];
+      if (!book) return null;
+      var completed = state.completed[id] || {};
+      return { book: book, completedDate: completed.completedDate || "" };
+    }).filter(function (entry) { return !!entry; }).sort(function (a, b) {
+      return (a.completedDate || "9999-12-31").localeCompare(b.completedDate || "9999-12-31");
+    });
+    if (!completedBooks.length) {
+      trend.innerHTML = '<div class="meta">Finish a book and its reading level will appear here.</div>';
+    } else {
+      completedBooks.forEach(function (entry) {
+        var book = entry.book, hasGrade = book.gradeLevel != null && Number.isFinite(Number(book.gradeLevel));
+        var hasLevel = book.level != null && Number.isFinite(Number(book.level));
+        var label = hasGrade ? "Text estimate " + Number(book.gradeLevel).toFixed(1) : (hasLevel ? "Level " + Number(book.level) : "No level recorded");
+        var row = document.createElement("div"); row.className = "level-entry";
+        row.innerHTML = '<div><b></b><small></small></div><span class="level-chip' + (hasGrade ? " grade" : "") + '"></span>';
+        row.querySelector("b").textContent = displayBookTitle(book);
+        row.querySelector("small").textContent = entry.completedDate || "Finished before dates were tracked";
+        row.querySelector(".level-chip").textContent = label;
+        trend.appendChild(row);
+      });
+    }
+    $("goalExplorer").value = goals.explorerBooks;
+    $("goalStreak").value = goals.streakDays;
+
+    var pb = $("parentBooks"); pb.innerHTML = "";
+    books.forEach(function (b) {
+      var d = document.createElement("div"); d.className = "card book";
+      var hasGrade = b.gradeLevel != null && Number.isFinite(Number(b.gradeLevel));
+      var sourceMeta = b.wordCount ? (b.wordCount.toLocaleString() + ' words' + (hasGrade ? ' · estimated text grade ' + b.gradeLevel : '')) : (b.pages + 'p · lvl ' + b.level);
+      d.innerHTML = '<div><b></b><div class="meta">' + sourceMeta + ' · ' + b.points + ' pts</div></div>';
+      d.querySelector("b").textContent = displayBookTitle(b);
+      if (b.sourceUrl && /^https:\/\//i.test(b.sourceUrl)) { var sourceLink = document.createElement("a"); sourceLink.href = b.sourceUrl; sourceLink.target = "_blank"; sourceLink.rel = "noopener noreferrer"; sourceLink.textContent = "↗ " + (b.sourceName || "Source"); sourceLink.className = "meta"; d.firstChild.appendChild(sourceLink); }
+      var del = document.createElement("button"); del.className = "del"; del.textContent = "remove";
+      del.onclick = function () { books = books.filter(function (x) { return x.id !== b.id; }); save(K_BOOKS, books); renderAll(); };
+      d.appendChild(del); pb.appendChild(d);
+    });
+    var pr = $("parentRewards"); pr.innerHTML = "";
+    rewards.forEach(function (r) {
+      var d = document.createElement("div"); d.className = "card reward";
+      d.innerHTML = '<span></span><span class="cost">' + r.cost + ' pts</span>';
+      d.querySelector("span").textContent = r.name + (state.claimed.indexOf(r.id) !== -1 ? " (claimed)" : "");
+      var del = document.createElement("button"); del.className = "del"; del.textContent = "remove";
+      del.onclick = function () { rewards = rewards.filter(function (x) { return x.id !== r.id; }); save(K_REWARDS, rewards); renderAll(); };
+      d.appendChild(del); pr.appendChild(d);
+    });
+  }
+
+  function chooseAdventure() {
+    var choices = books.filter(function (book) { return state.readIds.indexOf(book.id) === -1; });
+    if (!choices.length) { $("adventureMessage").textContent = "You finished every adventure here. Amazing!"; return; }
+    var chosen = choices[Math.floor(Math.random() * choices.length)];
+    nextAdventureId = chosen.id;
+    $("adventureMessage").textContent = "How about “" + chosen.title + "”?";
+    renderKid();
+    setTimeout(function () {
+      var cards = document.querySelectorAll("[data-book-id]"), card = null;
+      Array.prototype.forEach.call(cards, function (candidate) { if (candidate.getAttribute("data-book-id") === chosen.id) card = candidate; });
+      if (!card) return;
+      card.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      var button = card.querySelector("button"); if (button) button.focus({ preventScroll: true });
+    }, 0);
+  }
+
+  function setBackupStatus(message, isError) {
+    var status = $("backupStatus"); status.textContent = message;
+    status.className = "backup-status" + (isError ? " error" : "");
+  }
+  function plainObject(value) { return !!value && typeof value === "object" && !Array.isArray(value); }
+  function validStringArray(value) { return Array.isArray(value) && value.every(function (item) { return typeof item === "string"; }); }
+  function validDate(value) { return typeof value === "string" && /^\d{4}-\d\d-\d\d$/.test(value); }
+  function validBook(book) {
+    return plainObject(book) && typeof book.id === "string" && book.id && typeof book.title === "string" && book.title &&
+      Number.isFinite(Number(book.points)) && Number(book.points) >= 0 &&
+      (book.pages == null || Number.isFinite(Number(book.pages))) && (book.level == null || Number.isFinite(Number(book.level))) &&
+      (book.wordCount == null || Number.isFinite(Number(book.wordCount))) && (book.gradeLevel == null || Number.isFinite(Number(book.gradeLevel)));
+  }
+  function validReward(reward) {
+    return plainObject(reward) && typeof reward.id === "string" && reward.id && typeof reward.name === "string" && reward.name &&
+      Number.isFinite(Number(reward.cost)) && Number(reward.cost) >= 0;
+  }
+  function validReflection(reflection) {
+    if (reflection == null) return true;
+    return plainObject(reflection) && (reflection.feeling == null || typeof reflection.feeling === "string") &&
+      (reflection.note == null || typeof reflection.note === "string") && String(reflection.note || "").length <= 160;
+  }
+  function validImportedState(candidate) {
+    if (!plainObject(candidate) || !Number.isFinite(Number(candidate.points)) || Number(candidate.points) < 0 ||
+        !validStringArray(candidate.readIds) || !validStringArray(candidate.claimed) || !validStringArray(candidate.badgeIds) || !plainObject(candidate.activity) ||
+        (candidate.activity.lastActiveDate !== "" && !validDate(candidate.activity.lastActiveDate)) || !Number.isFinite(Number(candidate.activity.currentStreak)) || !Number.isFinite(Number(candidate.activity.longestStreak)) ||
+        !plainObject(candidate.completed) || !plainObject(candidate.quizResults)) return false;
+    for (var id in candidate.completed) {
+      var completed = candidate.completed[id];
+      if (!plainObject(completed) || (completed.completedDate !== "" && !validDate(completed.completedDate)) || !validReflection(completed.reflection)) return false;
+    }
+    for (var quizId in candidate.quizResults) {
+      var result = candidate.quizResults[quizId];
+      if (!plainObject(result) || !Number.isFinite(Number(result.score)) || !Number.isFinite(Number(result.total)) || !validDate(result.completedDate)) return false;
+    }
+    return true;
+  }
+  function importDataFrom(payload) {
+    if (!plainObject(payload) || payload.format !== "kid-reading-progress" || payload.version !== 1 || !plainObject(payload.data)) return null;
+    var data = payload.data, importedGoals = data[K_GOALS];
+    if (!Array.isArray(data[K_BOOKS]) || !data[K_BOOKS].every(validBook) || !Array.isArray(data[K_REWARDS]) || !data[K_REWARDS].every(validReward) ||
+        !validImportedState(data[K_STATE]) || !plainObject(importedGoals) || !Number.isFinite(Number(importedGoals.explorerBooks)) || !Number.isFinite(Number(importedGoals.streakDays)) ||
+        !wholeInRange(importedGoals.explorerBooks, 0, 2, 100) || !wholeInRange(importedGoals.streakDays, 0, 2, 365) || typeof data[K_SOUND] !== "boolean") return null;
+    return data;
+  }
+  function exportProgress() {
+    var data = {};
+    data[K_BOOKS] = books; data[K_REWARDS] = rewards; data[K_STATE] = state; data[K_GOALS] = goals; data[K_SOUND] = soundMuted;
+    var file = new Blob([JSON.stringify({ format: "kid-reading-progress", version: 1, exportedAt: new Date().toISOString(), data: data }, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(file), link = document.createElement("a");
+    link.href = url; link.download = "kid-reading-progress-" + localDateKey() + ".json";
+    document.body.appendChild(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+    setBackupStatus("Progress exported. Keep that file somewhere safe.");
+  }
+  function importProgress(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { setBackupStatus("That file is too large to be a reading-progress backup.", true); return; }
+    file.text().then(function (text) {
+      var data;
+      try { data = importDataFrom(JSON.parse(text)); } catch (error) { data = null; }
+      if (!data) { setBackupStatus("That is not a valid Kid reading-progress backup. Nothing was changed.", true); return; }
+      if (!confirm("Replace this browser's current reading progress with the imported backup?")) { setBackupStatus("Import cancelled. Current progress was kept."); return; }
+      books = data[K_BOOKS]; rewards = data[K_REWARDS]; state = normalizeState(data[K_STATE]); goals = normalizeGoals(data[K_GOALS]); soundMuted = data[K_SOUND];
+      save(K_BOOKS, books); save(K_REWARDS, rewards); save(K_STATE, state); save(K_GOALS, goals); save(K_SOUND, soundMuted);
+      setSoundToggle(); renderAll(); setBackupStatus("Progress imported successfully.");
+    }).catch(function () { setBackupStatus("That file could not be read. Nothing was changed.", true); });
+  }
+
+  function renderAll() {
+    syncSourceBooks();
+    if (earnBadges().length) save(K_STATE, state);
+    renderBank(); renderKid(); renderParent();
+  }
+
+  function recalc() { $("bPoints").value = pointsFor($("bPages").value, $("bLevel").value); }
+  $("bPages").addEventListener("input", recalc);
+  $("bLevel").addEventListener("change", recalc);
+  $("pickAdventure").onclick = chooseAdventure;
+  $("saveGoals").onclick = function () {
+    var explorerBooks = wholeInRange($("goalExplorer").value, 0, 2, 100);
+    var streakDays = wholeInRange($("goalStreak").value, 0, 2, 365);
+    if (!explorerBooks || !streakDays) { toast("Use whole numbers in the shown ranges"); return; }
+    goals = { explorerBooks: explorerBooks, streakDays: streakDays }; save(K_GOALS, goals);
+    var newBadges = earnBadges(); if (newBadges.length) save(K_STATE, state);
+    toast(newBadges.length ? "Goal saved. Badge earned: " + newBadges.map(function (badge) { return badge.name; }).join(", ") + "!" : "Badge goals saved");
+    renderAll();
+  };
+  $("exportProgress").onclick = exportProgress;
+  $("importProgress").onchange = function (event) {
+    importProgress((event.target.files || [])[0]); event.target.value = "";
+  };
+
+  $("addBook").onclick = function () {
+    var t = $("bTitle").value.trim(); if (!t) { toast("Give it a title"); return; }
+    var pages = Number($("bPages").value) || 1, level = Number($("bLevel").value) || 1;
+    var pts = Number($("bPoints").value) || pointsFor(pages, level);
+    books.push({ id: uid(), title: t, pages: pages, level: level, points: pts });
+    save(K_BOOKS, books);
+    $("bTitle").value = ""; $("bPages").value = ""; $("bPoints").value = "";
+    toast("Book added"); renderAll();
+  };
+  $("addReward").onclick = function () {
+    var n = $("rName").value.trim(), c = Number($("rCost").value);
+    if (!n || !c) { toast("Name and cost"); return; }
+    rewards.push({ id: uid(), name: n, cost: c }); save(K_REWARDS, rewards);
+    $("rName").value = ""; $("rCost").value = ""; toast("Reward added"); renderAll();
+  };
+
+  function uploadStatus(message, isError) {
+    var status = $("uploadStatus"); status.textContent = message;
+    status.className = "uploadStatus" + (isError ? " error" : "");
+  }
+  $("bookUpload").addEventListener("change", function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    var showPicker = files.length > 0 && files.every(window.KidExtract.isImageFile);
+    $("pagesPerPhotoLabel").classList.toggle("hidden", !showPicker);
+    $("pagesPerPhoto").classList.toggle("hidden", !showPicker);
+  });
+  function updateUploadAction() {
+    if ($("computerUpload").checked) { $("makeQuiz").textContent = "Upload privately to family computer"; return; }
+    var saveCopy = $("saveReaderCopy").checked, makeQuiz = $("makeQuizChoice").checked;
+    $("makeQuiz").textContent = saveCopy && makeQuiz ? "Save & make quiz" : (saveCopy ? "Save for Read along" : "Make quiz");
+  }
+  $("saveReaderCopy").addEventListener("change", updateUploadAction);
+  $("makeQuizChoice").addEventListener("change", updateUploadAction);
+  $("computerUpload").addEventListener("change", updateUploadAction);
+  $("computerUpload").addEventListener("change", function () {
+    ["saveReaderCopy", "makeQuizChoice"].forEach(function (id) { $(id).disabled = this.checked; if (this.checked) $(id).checked = true; }, this);
+  });
+
+  function ensureReaderBook(book, pageCount, starterId) {
+    starterId = starterId || book.starterId || "";
+    var normalized = normTitle(book.title), found = null;
+    books.forEach(function (candidate) {
+      if (starterId ? candidate.id === "starter-" + starterId : normTitle(candidate.title) === normalized && !candidate.sourceStarter) found = candidate;
+    });
+    if (!found) {
+      found = { id: starterId ? "starter-" + starterId : uid(), title: book.title, pages: pageCount, level: starterId ? 3 : 1,
+        points: pointsFor(pageCount, starterId ? 3 : 1), wordCount: book.wordCount, readerOnly: !starterId };
+      if (starterId) { found.sourceStarter = true; found.starterId = starterId; }
+      books.push(found); save(K_BOOKS, books);
+    }
+    if (book.displayTitle) found.displayTitle = book.displayTitle;
+    if (book.sourceUrl) { found.sourceUrl = book.sourceUrl; found.sourceName = book.sourceName || "Source"; save(K_BOOKS, books); }
+    readerBookKeys[book.key] = true;
+  }
+
+  async function saveReaderCopy(title, extracted, pageCount) {
+    var saved = await window.KidLibrary.saveBook(title, extracted.sourceType, extracted.sections);
+    ensureReaderBook(saved, pageCount);
+    renderAll();
+    return saved;
+  }
+
+  async function nextLocalPhotoBookTitle() {
+    var used = Object.create(null);
+    books.forEach(function (book) { used[normTitle(book.title)] = true; });
+    (await window.KidLibrary.listBooks()).forEach(function (book) { used[normTitle(book.title)] = true; });
+    var number = 1, candidate;
+    do { candidate = "My photo book " + number++; } while (used[normTitle(candidate)]);
+    return candidate;
+  }
+
+  window.KidBookImport = async function (artifact, quiz) {
+    if (!artifact || typeof artifact.title !== "string" || !Array.isArray(artifact.sections)) throw new Error("The book artifact was incomplete.");
+    var sourceType = ["images", "pdf", "epub", "docx"].indexOf(artifact.sourceType) >= 0 ? artifact.sourceType : "epub";
+    var previous = await window.KidLibrary.getBook(artifact.title);
+    var incoming = window.KidLibrary.makeBook(artifact.title, sourceType, artifact.sections, previous, { sourceUrl: artifact.sourceUrl, sourceName: artifact.sourceName || artifact.source });
+    var saved = await window.KidLibrary.saveBook(artifact.title, sourceType, artifact.sections, { sourceUrl: artifact.sourceUrl, sourceName: artifact.sourceName || artifact.source });
+    ensureReaderBook(saved, artifact.pageCount || artifact.sections.length || 1);
+    if (quiz && quiz.title) { QUIZZES[normTitle(quiz.title)] = quiz; }
+    save(K_BOOKS, books); renderAll();
+    return saved;
+  };
+  window.KidBookQuiz = function (quiz) {
+    if (quiz && quiz.title) { QUIZZES[normTitle(quiz.title)] = quiz; renderAll(); }
+  };
+
+  function clearUpload() {
+    $("uploadTitle").value = ""; $("bookUpload").value = ""; $("pagesPerPhoto").value = "1";
+    $("pagesPerPhotoLabel").classList.add("hidden"); $("pagesPerPhoto").classList.add("hidden");
+  }
+
+  $("makeQuiz").onclick = async function () {
+    var input = $("bookUpload"), files = Array.prototype.slice.call(input.files || []), title = $("uploadTitle").value.trim();
+    if (!files.length) { uploadStatus("Choose page photos, a PDF, EPUB, or DOCX first.", true); return; }
+    var allImages = files.every(window.KidExtract.isImageFile);
+    if (!allImages && files.length !== 1) { uploadStatus("Choose several page photos, or just one PDF, EPUB, or DOCX.", true); return; }
+    var shouldSave = $("saveReaderCopy").checked, shouldQuiz = $("makeQuizChoice").checked;
+    if ($("computerUpload").checked) {
+      var computerButton = $("makeQuiz"); computerButton.disabled = true; uploadStatus("Sending a private copy to the family computer…");
+      try { await window.KidComputerUpload(files, title); clearUpload(); uploadStatus("Upload queued. The family computer will find the book and make it available here."); }
+      catch (error) { uploadStatus(error.message || "The private computer upload could not be queued.", true); }
+      finally { computerButton.disabled = false; }
+      return;
+    }
+    if (!shouldSave && !shouldQuiz) { uploadStatus("Choose Read along, a quiz, or both.", true); return; }
+    var button = $("makeQuiz"), savedBook = null, quizResult = null, saveError = null, quizError = null; button.disabled = true;
+    try {
+      var extracted = await window.KidExtract.extractBook(files, uploadStatus);
+      if (allImages && !window.KidExtract.wordsIn(extracted.sections.join(" "))) {
+        throw new Error("I couldn’t find readable words in these photos. Try a brighter, sharper picture with the page filling the frame, then try again.");
+      }
+      if (shouldSave && !title) title = await nextLocalPhotoBookTitle();
+      var pagesPerPhoto = allImages ? (Number($("pagesPerPhoto").value) || 1) : 1;
+      var pageCount = extracted.sections.length * pagesPerPhoto;
+
+      if (shouldSave && title) {
+        uploadStatus("Saving the private Read along copy on this device…");
+        try { savedBook = await saveReaderCopy(title, extracted, pageCount); }
+        catch (error) { saveError = error; }
+      }
+
+      if (shouldQuiz) {
+        try {
+          var context = window.KidExtract.quizContext(extracted.sections);
+          var contextWords = window.KidExtract.wordsIn(context);
+          if (contextWords < 80) throw new Error("Only " + contextWords + " words were found. Try clearer pages or more of the book.");
+          uploadStatus("Making a quiz from selected passages…");
+          var response = await fetch("/.netlify/functions/add-book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: title, extractedText: context, pageCount: pageCount }) });
+          var result = await response.json().catch(function () { return {}; });
+          if (!response.ok) throw new Error(result.error || "The quiz could not be made. Please try again.");
+          quizResult = result; QUIZZES[normTitle(result.title)] = result;
+          await loadUploadedQuizzes();
+        } catch (error) { quizError = error; }
+      }
+
+      if (shouldSave && !savedBook && !saveError && quizResult) {
+        try { savedBook = await saveReaderCopy(quizResult.title, extracted, pageCount); }
+        catch (error) { saveError = error; }
+      }
+
+      if (!savedBook && !quizResult) throw quizError || saveError || new Error("The book could not be added. Please try again.");
+      clearUpload();
+      if (savedBook && quizResult) uploadStatus("Ready! " + quizResult.title + " is saved for Read along and has a quiz.");
+      else if (savedBook && quizError) uploadStatus("Saved " + savedBook.title + " for Read along. The quiz was not made: " + (quizError.message || "Please try it again later."), true);
+      else if (savedBook) uploadStatus("Saved " + savedBook.title + " for Read along on this device.");
+      else uploadStatus("Quiz ready! " + quizResult.title + " is now in Books to read." + (saveError ? " The Read along copy could not be saved: " + saveError.message : ""), !!saveError);
+    } catch (error) { uploadStatus(error.message || "The book could not be read. Please try again.", true); }
+    finally { button.disabled = false; }
+  };
+
+  var TABS = [["tabKid", "kid"], ["tabSpell", "spell"], ["tabParent", "parent"]];
+  function showTab(activeName) {
+    TABS.forEach(function (pair) {
+      var tabId = pair[0], panelId = pair[1], active = panelId === activeName;
+      $(tabId).classList.toggle("on", active);
+      $(tabId).setAttribute("aria-selected", String(active));
+      $(panelId).classList.toggle("hidden", !active);
+    });
+  }
+  $("tabKid").onclick = function () { showTab("kid"); };
+  $("tabSpell").onclick = function () { showTab("spell"); };
+  $("tabParent").onclick = function () { showTab("parent"); };
+
+  (function () {
+    var cache = {};
+
+    var SPELLING_TRICKS = {
+      "there": "THERE has “HERE” inside it — both tell you a place: THERE, HERE.",
+      "their": "THEIR shows something is owned, like “heir” — think of an heir who owns things.",
+      "they're": "THEY'RE is short for “they are.” The apostrophe stands in for the missing “a.”",
+      "your": "YOUR shows something is owned, and ends in -OUR like “hour” and “flour.”",
+      "you're": "YOU'RE is short for “you are.” Say the long version if you're not sure which one to use.",
+      "its": "ITS shows something is owned, with no apostrophe — just like “his” and “hers.”",
+      "it's": "IT'S is short for “it is” or “it has.” The apostrophe stands in for a missing letter.",
+      "to": "TO points somewhere: “I'm going TO the store.”",
+      "too": "TOO means “also” or “too much” — it has an extra O, just like it means “extra.”",
+      "two": "TWO is a number — it starts like “twin” and “twice,” both about the number 2.",
+      "than": "THAN compares two things, like “bigger THAN” — both THAN and compAre have an A.",
+      "then": "THEN is about time, like “first this, THEN that” — both THEN and whEn have an E.",
+      "affect": "AFFECT is usually an Action (a verb) — both start with A.",
+      "effect": "EFFECT is usually the End result (a noun) — both start with E.",
+      "lose": "LOSE has one O — you LOSE a letter compared to “losse.”",
+      "loose": "LOOSE has two O's, like two wheels rolling LOOSE and free.",
+      "believe": "Never believe a LIE — it's hidden right inside: be-LIE-ve.",
+      "because": "Big Elephants Can Always Understand Small Elephants.",
+      "friend": "A FRIEND is a friend to the very END: fri-END.",
+      "necessary": "One Collar, two Sleeves: one C, two S's.",
+      "separate": "There's “a rat” hiding in separate: sep-A-RAT-e.",
+      "definitely": "There's “finite” inside definitely: defi-NITE-ly (never “definately”).",
+      "beautiful": "Remember “beau” (like a beau) + “tiful.”",
+      "favorite": "FAVOR is hiding right inside favorite.",
+      "guess": "You have to GUESS that there's a U in it: G-U-ESS.",
+      "laugh": "LAUGH ends like “cough” and “rough” — the GH sounds like an F.",
+      "enough": "ENOUGH ends the same way as “rough” and “laugh” — GH sounds like an F.",
+      "though": "THOUGH rhymes with “go” — the GH is silent.",
+      "through": "THROUGH is pronounced like “threw,” even though it's spelled with -OUGH.",
+      "thought": "THOUGHT has “ought” in it, just like “bought” and “brought.”",
+      "weird": "WEIRD breaks the “i before e” rule — that's what makes it weird!",
+      "receive": "“I before E, except after C” — re-CEIVE.",
+      "principal": "The PRINCIPAL at school is your PAL — both end in -PAL.",
+      "principle": "A PRINCIPLE is a RULE — both end in -LE.",
+      "stationary": "STATIONARY means staying in one plAce — both have an A.",
+      "stationery": "STATIONERY is paper for writing lEtters — both have an E.",
+      "dessert": "DESSERT has two S's because everyone wants SECONDS of dessert!",
+      "desert": "DESERT (the dry sandy land) has one S — it's drier, so it gets less.",
+      "quiet": "QUIET is calm and QUI-et — say it slowly to hear both middle letters.",
+      "quite": "QUITE means “very” — it's just QUIT with an E on the end.",
+      "advice": "ADVICE is something you're given (a noun) — like a nICE piece of advICE.",
+      "advise": "ADVISE is something you do (a verb) — it ends like “reviSE.”",
+      "accommodate": "ACCOMMODATE has room for two C's AND two M's.",
+      "embarrass": "EMBARRASSing to forget — it has two R's AND two S's.",
+      "occurred": "OCCURRED really doubled up: two C's and two R's.",
+      "rhythm": "Rhythm Helps Your Two Hips Move.",
+      "island": "An ISLAND hides a silent S, just like the S hides quietly in the word.",
+      "wednesday": "Say all three parts out loud: WED-NES-DAY, so you remember the silent D.",
+      "february": "Say it slowly, “Feb-RU-ary,” so you remember the R after the B.",
+      "calendar": "A CALENDAR ends in -AR, like a year on a calendAR.",
+      "grammar": "Just remember the rule for GRAMMAR — it ends in -AR."
+    };
+
+    function speak(word) {
+      try {
+        if (localStorage.getItem("wow.muted") === "1") return;
+        if (window.KidSpeech) { window.KidSpeech.speak(word, { purpose: "reading", rate: 0.85 }); return; }
+        if (!window.speechSynthesis) return;
+        var utter = new SpeechSynthesisUtterance(word);
+        utter.rate = 0.85;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    var POS_NAMES = { n: "noun", v: "verb", adj: "adjective", adv: "adverb", u: "word" };
+    function firstDefinition(match) {
+      if (!Array.isArray(match.defs) || !match.defs.length) return null;
+      var parts = match.defs[0].split("\t");
+      if (parts.length < 2) return match.defs[0];
+      var pos = POS_NAMES[parts[0]] || parts[0];
+      return pos + ": " + parts[1].trim();
+    }
+
+    function renderResults(word, matches) {
+      var box = $("spellResults"); box.innerHTML = "";
+      if (!matches.length) {
+        var none = document.createElement("p"); none.className = "parent-note";
+        none.textContent = "No close matches found. Try spelling it a different way, or ask a grown-up.";
+        box.appendChild(none);
+        return;
+      }
+      matches.slice(0, 8).forEach(function (match) {
+        var card = document.createElement("div"); card.className = "card";
+        var top = document.createElement("div");
+        top.style.display = "flex"; top.style.alignItems = "center"; top.style.justifyContent = "space-between"; top.style.gap = "10px";
+        var text = document.createElement("b"); text.textContent = match.word; text.style.fontSize = "19px";
+        var button = document.createElement("button"); button.className = "adventure-button"; button.type = "button"; button.textContent = "Hear it";
+        button.onclick = function () { speak(match.word); };
+        top.appendChild(text); top.appendChild(button);
+        card.appendChild(top);
+
+        var definition = firstDefinition(match);
+        if (definition) {
+          var defP = document.createElement("p");
+          defP.className = "parent-note";
+          defP.style.margin = "6px 0 0";
+          defP.textContent = definition;
+          card.appendChild(defP);
+        }
+
+        var trick = SPELLING_TRICKS[match.word.toLowerCase()];
+        if (trick) {
+          var trickP = document.createElement("p");
+          trickP.style.margin = "6px 0 0"; trickP.style.fontWeight = "700";
+          trickP.textContent = "💡 Trick to remember it: " + trick;
+          card.appendChild(trickP);
+        }
+
+        card.onclick = function (e) { if (e.target !== button) speak(match.word); };
+        box.appendChild(card);
+      });
+    }
+
+    function lookup(raw) {
+      var status = $("spellStatus");
+      status.textContent = "Looking…";
+      $("spellResults").innerHTML = "";
+      if (window.KidSpell && window.KidSpell.ready()) {
+        var local = window.KidSpell.spokenCandidates(raw).items.map(function (item) { return { word: item.word, defs: item.def ? [item.def] : [] }; });
+        status.textContent = ""; renderResults(raw, local); return;
+      }
+      if (window.KidSpell && window.KidSpell.load) {
+        window.KidSpell.load().then(function () { lookup(raw); }).catch(function () { status.textContent = "The word list could not open. Try again when you’re online."; });
+        return;
+      }
+      if (cache[raw]) { status.textContent = ""; renderResults(raw, cache[raw]); return; }
+      fetch("https://api.datamuse.com/words?sl=" + encodeURIComponent(raw) + "&max=8&md=d")
+        .then(function (response) { if (!response.ok) throw new Error("lookup failed"); return response.json(); })
+        .then(function (data) {
+          var matches = Array.isArray(data) ? data.filter(function (item) { return item && typeof item.word === "string"; }) : [];
+          cache[raw] = matches;
+          status.textContent = "";
+          renderResults(raw, matches);
+        })
+        .catch(function () {
+          status.textContent = "The spelling helper is taking a little break. Try again in a bit.";
+        });
+    }
+
+    $("spellForm").onsubmit = function (event) {
+      event.preventDefault();
+      var raw = $("spellInput").value.trim().toLowerCase();
+      if (!raw) return;
+      lookup(raw);
+    };
+
+    var SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var micButton = $("spellMicButton");
+    if (SpeechRecognitionImpl && micButton) {
+      var recognition = new SpeechRecognitionImpl();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 5;
+      var listening = false;
+      micButton.hidden = false;
+      recognition.onresult = function (event) {
+        var heard = event.results[0][0].transcript.trim();
+        if (!heard) return;
+        var query = window.KidSpell ? window.KidSpell.spokenWord(heard) : heard;
+        lookup(query.toLowerCase());
+        $("spellStatus").textContent = "I heard “" + query + "”. Choose the word you meant.";
+      };
+      recognition.onerror = function () {
+        $("spellStatus").textContent = "Could not hear that. Try again, or type it instead.";
+      };
+      recognition.onend = function () {
+        listening = false;
+        micButton.textContent = "🎤";
+      };
+      micButton.onclick = function () {
+        if (listening) { recognition.stop(); return; }
+        listening = true;
+        micButton.textContent = "🔴 Listening…";
+        $("spellStatus").textContent = "";
+        try { recognition.start(); } catch (e) { listening = false; micButton.textContent = "🎤"; }
+      };
+    }
+  })();
+
+  renderAll();
+  window.KidLibrary.listBooks().then(function (readerBooks) {
+    readerBooks.forEach(function (book) { readerBookKeys[book.key] = true; ensureReaderBook(book, book.sections.length); });
+    renderAll();
+  }).catch(function () {});
+})();
+</script>
+<script src="find-book.js"></script>
+  </div>
+<script>
+(function () {
+  "use strict";
+  function ready() {
+    var gate = document.getElementById("pinGate"), shell = document.getElementById("appShell");
+    gate.style.display = "none"; shell.style.display = "block";
+  }
+  document.addEventListener("DOMContentLoaded", ready);
+})();
+</script>
+<script id="__pinGateDisabled" type="text/plain">
+(function () {
+  "use strict";
+  var PIN_KEY = "kid.portal.pin.v1", UNLOCK_KEY = "kid.portal.unlocked.v1";
+  function ready() {
+    var pinOwl = document.getElementById("pinOwl"); if (pinOwl) pinOwl.innerHTML = window.owlSVG("happy", 52);
+    var saved = ""; try { saved = localStorage.getItem(PIN_KEY) || ""; } catch (e) {}
+    var gate = document.getElementById("pinGate"), shell = document.getElementById("appShell");
+    var heading = document.getElementById("pinHeading"), help = document.getElementById("pinHelp");
+    var input = document.getElementById("pinInput"), confirm = document.getElementById("pinConfirm");
+    var error = document.getElementById("pinError"), button = document.getElementById("pinButton");
+    function unlock() { gate.style.display = "none"; shell.style.display = "block"; }
+    try { if (saved && sessionStorage.getItem(UNLOCK_KEY) === "yes") { unlock(); return; } } catch (e) {}
+    if (saved) { heading.textContent = "PIN required"; help.textContent = "Ask a grown-up for the PIN."; confirm.style.display = "none"; button.textContent = "Open reading"; }
+    function submit() {
+      if (!input.value) { error.textContent = "Enter a PIN."; return; }
+      if (!saved) {
+        if (input.value !== confirm.value) { error.textContent = "Those PINs do not match."; return; }
+        try { localStorage.setItem(PIN_KEY, input.value); } catch (e) { error.textContent = "This browser cannot save the PIN."; return; }
+      } else if (input.value !== saved) { error.textContent = "That PIN is not right."; input.value = ""; return; }
+      try { sessionStorage.setItem(UNLOCK_KEY, "yes"); } catch (e) {}
+      unlock();
+    }
+    button.onclick = submit; input.onkeydown = function (e) { if (e.key === "Enter") submit(); };
+    confirm.onkeydown = function (e) { if (e.key === "Enter") submit(); };
+    input.focus();
+  }
+  document.addEventListener("DOMContentLoaded", ready);
+})();
+</script>
+<script src="/shared/scene-art.js"></script>
+<script src="cover-art.js"></script>
+<script src="quiz-maker.js"></script>
+<script src="library-look.js"></script>
+</body>
+</html>

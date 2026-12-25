@@ -1,0 +1,16 @@
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/
+android/app/src/main/res/xml/
+android/capacitor-cordova-android-plugins/
+android/local.properties
+www/
+.stryker-tmp/
+reports/
+.channel-test/
+node_modules/
+www/
+*.apk
+*.keystore

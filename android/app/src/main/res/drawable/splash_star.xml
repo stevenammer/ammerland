@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opening picture: a smiling gold star with two small sparkles. Drawn for this app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFD23F" android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M54,25 L62.5,43 L82,45.5 L68,59 L71.5,78.5 L54,69 L36.5,78.5 L40,59 L26,45.5 L45.5,43 Z" />
+    <path android:fillColor="#241A44" android:pathData="M47,52a3,3.6 0,1 0,0.1,0zM61,52a3,3.6 0,1 0,0.1,0z" />
+    <path android:fillColor="#00000000" android:strokeColor="#241A44" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M48,62q6,5 12,0" />
+    <path android:fillColor="#31D0FF" android:pathData="M31,28l2,5l5,2l-5,2l-2,5l-2,-5l-5,-2l5,-2z" />
+    <path android:fillColor="#FF5FA8" android:pathData="M79,66l1.6,4l4,1.6l-4,1.6l-1.6,4l-1.6,-4l-4,-1.6l4,-1.6z" />
+</vector>

@@ -1,0 +1,2 @@
+{"testRunner":"command","commandRunner":{"command":"node --test test/parent.test.mjs"},"coverageAnalysis":"off","concurrency":2,"reporters":["clear-text","progress"],
+"mutate":["overlay/shared/parent-logic.js","overlay/shared/parent.js:5-10","overlay/shared/parent.js:80-126","overlay/parent/parent-page.js"],"ignorePatterns":["android","www","assets"],"tempDirName":".stryker-tmp"}

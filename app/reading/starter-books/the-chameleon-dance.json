@@ -1,0 +1,80 @@
+{
+  "title": "The Chameleon Dance Map",
+  "sourceType": "original",
+  "kind": "fiction",
+  "textDifficulty": "Short sentences with familiar words, a few science terms; this describes the text, not a reader’s ability.",
+  "storyProblem": "Pip must find the right path to the Moonleaf dance before the rain begins.",
+  "theme": "A friend can help you notice a clue you missed.",
+  "sections": [
+    "Pip the chameleon found a tiny map under a fern. It showed three leaves, a blue stone, and a fork in the forest path. Tonight was the Moonleaf Dance, and Pip wanted to arrive before the first raindrop.\n\nAt the fork, Pip looked left. The path was dry but crowded with thorny vines. The right path crossed a stream. Pip could not tell which way the map meant.",
+    "Pip’s friend Mica the moth fluttered over. “What do you see?” she asked. Pip pointed to the three leaves on the map. Mica spotted three real leaves beside the stream.\n\nThey crossed on flat stones. Pip’s skin shifted to a darker green as the evening cooled. “That color helps me warm up,” Pip said. “It is not a magic costume.” Mica laughed. They followed the leaves until they found the blue stone.",
+    "Beyond the stone, music tapped through the trees. Pip and Mica reached the dance just as the first raindrop landed. Pip had followed the map, but Mica had noticed the clue at the stream.\n\nThey danced beneath a giant leaf. When Pip got nervous in the noisy crowd, Mica offered a quiet place to sit. Soon Pip was ready to dance again. The map stayed tucked in Pip’s pocket, ready for another adventure."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "What event is Pip trying to reach?",
+        "choices": [
+          "A river race",
+          "The Moonleaf Dance",
+          "A school concert"
+        ],
+        "answer": 1,
+        "evidenceQuote": "Tonight was the Moonleaf Dance"
+      },
+      {
+        "q": "What clue does Mica notice beside the stream?",
+        "choices": [
+          "A red feather",
+          "A silver bell",
+          "Three real leaves"
+        ],
+        "answer": 2,
+        "evidenceQuote": "Mica spotted three real leaves beside the stream."
+      },
+      {
+        "q": "Why does Pip’s skin shift to a darker green in this story?",
+        "choices": [
+          "The evening cools",
+          "Pip is pretending to be a leaf",
+          "Mica asks Pip to change"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Pip’s skin shifted to a darker green as the evening cooled."
+      },
+      {
+        "q": "What does Pip need help deciding at the fork?",
+        "choices": [
+          "Which path to take",
+          "Which song to dance to",
+          "What to name the moth"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Pip could not tell which way the map meant."
+      },
+      {
+        "q": "When does Pip reach the dance?",
+        "choices": [
+          "At sunrise",
+          "Just as the first raindrop lands",
+          "After the music ends"
+        ],
+        "answer": 1,
+        "evidenceQuote": "Pip and Mica reached the dance just as the first raindrop landed."
+      },
+      {
+        "q": "What does Mica offer when Pip feels nervous?",
+        "choices": [
+          "A quiet place to sit",
+          "A new map",
+          "A ride home"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Mica offered a quiet place to sit."
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "the-chameleon-dance.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}

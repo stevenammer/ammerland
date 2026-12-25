@@ -1,0 +1,80 @@
+{
+  "title": "The Slime Cats’ Color Quest",
+  "sourceType": "original",
+  "kind": "fiction",
+  "textDifficulty": "Playful dialogue with sequence words and color names; describes this text, not reader ability.",
+  "storyProblem": "Moss and Comet need to paint three signs before the Moon Garden opens.",
+  "theme": "A team can make a better plan by sharing ideas.",
+  "sections": [
+    "Moss and Comet were two tiny cats who loved imaginary slime. They never touched real supplies without a grown-up. In their make-believe lab, a purple slime puddle shimmered like a pond.\n\n“Three signs for the Moon Garden!” said Moss. One sign needed to point left, one right, and one toward the star gate. But their color chart had fallen off the wall.",
+    "Comet found three jars in the pretend kit: red, yellow, and blue. “We can make new color clues,” Comet said. They drew a red arrow for left, a blue star for the gate, and a yellow moon for right. Moss checked each sign against the garden map.\n\nThen a gust of wind flipped the signs over. Moss wanted to put them back quickly. Comet said, “Let’s read the map first.” Together they set each sign facing the right path.",
+    "The Moon Garden opened. A snail followed the blue star to the gate. A beetle followed the yellow moon to the right path. Moss and Comet stood beside the red arrow.\n\nTheir signs helped the visitors find their way. The cats wrote a new color chart and taped it beside the pretend lab. Then they imagined a fresh slime color: silver-green with tiny gold dots. It was only pretend, but it made them both grin."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "What problem do Moss and Comet have with their signs?",
+        "choices": [
+          "Their color chart is missing",
+          "The garden is closed forever",
+          "They have no signs"
+        ],
+        "answer": 0,
+        "evidenceQuote": "their color chart had fallen off the wall."
+      },
+      {
+        "q": "What color is the star gate sign?",
+        "choices": [
+          "Red",
+          "Yellow",
+          "Blue"
+        ],
+        "answer": 2,
+        "evidenceQuote": "a blue star for the gate"
+      },
+      {
+        "q": "What does Comet suggest before replacing the signs?",
+        "choices": [
+          "Read the map first",
+          "Turn off the lights",
+          "Wait until tomorrow"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Let’s read the map first."
+      },
+      {
+        "q": "Which visitor follows the blue star?",
+        "choices": [
+          "A beetle",
+          "A butterfly",
+          "A snail"
+        ],
+        "answer": 2,
+        "evidenceQuote": "A snail followed the blue star to the gate."
+      },
+      {
+        "q": "What does the beetle follow?",
+        "choices": [
+          "The red arrow",
+          "The yellow moon",
+          "The blue star"
+        ],
+        "answer": 1,
+        "evidenceQuote": "A beetle followed the yellow moon to the right path."
+      },
+      {
+        "q": "What do the cats make after the visitors find their way?",
+        "choices": [
+          "A new color chart",
+          "A real slime recipe",
+          "A new garden"
+        ],
+        "answer": 0,
+        "evidenceQuote": "The cats wrote a new color chart"
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "the-slime-cats-color-quest.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}

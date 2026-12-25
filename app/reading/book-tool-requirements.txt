@@ -1,0 +1,10 @@
+# Install these in a local virtual environment before running add-book.py:
+#   python3 -m venv .book-tools-venv
+#   .book-tools-venv/bin/pip install -r book-tool-requirements.txt
+textstat>=0.7
+pypdf>=3
+pytesseract>=0.3
+Pillow>=10
+pillow-heif==1.8.0
+keyring>=24
+requests>=2

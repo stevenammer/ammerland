@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record an episode</title><link rel="stylesheet" href="channel.css"></head>
+<body>
+<header><a class="btn" href="index.html">← My Channel</a><div class="brand"><h1 id="name">Record an episode</h1></div></header>
+<main class="rec">
+<section id="make">
+<div id="stage"><div id="idle" class="blank">🎬</div><video id="live" muted playsinline hidden></video><div id="ears" hidden><i></i><i></i><i></i><i></i><i></i></div><div id="count" hidden></div><div id="lamp" hidden></div></div>
+<div class="pick" id="kind"><button class="btn" data-kind="video" aria-pressed="true">🎥 Video</button><button class="btn" data-kind="voice" aria-pressed="false">🎙️ Just my voice</button></div>
+<div class="pick" id="side"><button class="btn" data-side="user" aria-pressed="true">🙂 Show me</button><button class="btn" data-side="environment" aria-pressed="false">🧸 Show my stuff</button></div>
+<div class="keys"><button id="go">Record</button><button id="hold" hidden>Pause</button></div>
+<p class="tell" id="tell" role="status">Nobody can see it while you record. You look at it first, then you choose.</p>
+</section>
+<section id="edit" class="edit" hidden>
+<div class="card">
+<div id="screen" class="stage"></div>
+<div class="trim"><b>✂️ Keep this part: <span id="span"></span></b>
+<label>Start<input id="from" type="range" min="0" step="1"></label>
+<label>End<input id="to" type="range" min="1" step="1"></label></div>
+<label>What is it called?<input id="title" maxlength="60" autocomplete="off"></label>
+<b>Pick the picture for the front</b>
+<div id="thumbs" class="thumbs"></div>
+<p class="who" id="who"></p>
+<p class="told" id="told" role="status"></p>
+<div class="row"><button class="btn go" id="post">📺 Post it</button><button class="btn plain" id="later">Save for later</button><button class="btn plain" id="bin">🗑️ Throw away</button></div>
+</div>
+</section>
+</main>
+<script src="/my-channel/craft.js"></script>
+<script src="pack.js"></script>
+<script src="webm.js"></script>
+<script src="tape.js"></script>
+<script src="record.js"></script>
+</body></html>

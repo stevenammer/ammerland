@@ -1,0 +1,80 @@
+{
+  "title": "Robo and the Supply Swap",
+  "sourceType": "original",
+  "kind": "fiction",
+  "textDifficulty": "Short narrative with number words and one worked addition example; describes text demand, not reader ability.",
+  "storyProblem": "Robo must gather 46 bolts and 27 washers for the bridge kit.",
+  "theme": "Checking your work can turn a mix-up into a plan.",
+  "sections": [
+    "Robo rolled into the workshop with a bridge kit to build. The parts list said 46 bolts and 27 washers. Robo found a tray with 46 bolts. Then the tray of washers tipped over, and 27 washers rolled beneath the workbench.\n\n“I can count them,” said Robo. “But first I need to move the heavy tool box.” The box was too heavy for one little robot.",
+    "Robo asked two workshop friends to help. Together they found all 27 washers. Then Robo checked the parts list: 46 bolts plus 27 washers makes 73 parts.\n\nRobo showed the equal-value trade: 46 is 4 tens and 6 ones. 27 is 2 tens and 7 ones. Six ones plus seven ones makes 13 ones. Trade 10 ones for 1 ten. Now there are 7 tens and 3 ones: 73.",
+    "The team built a small bridge over the workshop’s pretend river. Robo rolled a test cart across. It reached the other side without wobbling.\n\n“Let’s label the parts tray,” said Robo. One friend wrote BOLTS. Another wrote WASHERS. Robo drew a picture of each part. Next time, the tray would be easier to sort. The bridge held, and the team celebrated with a tiny robot parade."
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "q": "How many bolts does the parts list ask for?",
+        "choices": [
+          "27",
+          "46",
+          "73"
+        ],
+        "answer": 1,
+        "evidenceQuote": "The parts list said 46 bolts and 27 washers."
+      },
+      {
+        "q": "What goes wrong before Robo can count the washers?",
+        "choices": [
+          "The washer tray tips over",
+          "The bridge breaks",
+          "The parts list disappears"
+        ],
+        "answer": 0,
+        "evidenceQuote": "the tray of washers tipped over"
+      },
+      {
+        "q": "How many ones are in 46?",
+        "choices": [
+          "6",
+          "4",
+          "10"
+        ],
+        "answer": 0,
+        "evidenceQuote": "46 is 4 tens and 6 ones."
+      },
+      {
+        "q": "What can 10 ones be traded for?",
+        "choices": [
+          "10 tens",
+          "1 hundred",
+          "1 ten"
+        ],
+        "answer": 2,
+        "evidenceQuote": "Trade 10 ones for 1 ten."
+      },
+      {
+        "q": "How many total parts are listed?",
+        "choices": [
+          "63",
+          "73",
+          "27"
+        ],
+        "answer": 1,
+        "evidenceQuote": "46 bolts plus 27 washers makes 73 parts."
+      },
+      {
+        "q": "What does the team do to make sorting easier next time?",
+        "choices": [
+          "Labels the parts tray",
+          "Hides the parts",
+          "Builds a taller box"
+        ],
+        "answer": 0,
+        "evidenceQuote": "Let’s label the parts tray"
+      }
+    ],
+    "answerEvidenceRule": "Each evidenceQuote is an exact substring of one section."
+  },
+  "cover": "robo-and-the-supply-swap.svg",
+  "license": "CC BY 4.0 (original text and original SVG cover); attribution: EFFORT Studio original starter book."
+}
