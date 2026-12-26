@@ -322,6 +322,23 @@ export const letters = () => group((g) => { // spelling blocks
   const cube = (ch, c, ink, x, y, z, ry, rz = 0) => { const t = paper((k, w, h) => { k.fillStyle = '#fffaf0'; k.fillRect(0, 0, w, h); k.fillStyle = ink; k.font = '700 208px Fredoka'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(ch, w / 2, h / 2 + 14); }); const b = new THREE.Group(); put(b, x, y, z, g, 0, ry, rz); put(box(0.74, 0.74, 0.74, paint(c, 0.4), 0.09), 0, 0, 0, b); put(box(0.56, 0.56, 0.05, paint('#fffaf0', 0.2), 0.05), 0, 0, 0.36, b); put(sheet(0.48, 0.48, t), 0, 0, 0.387, b); };
   cube('A', ROSE, '#e0356f', -0.42, 0.37, 0.05, 0.16); cube('B', SKY, '#1f86c9', 0.42, 0.37, 0.0, -0.14); cube('C', SUN, '#e08a00', 0.0, 1.1, 0.0, 0.05, 0.05);
 });
+export const typer = () => group((g) => { // a little computer with a keyboard: Typing Academy
+  const shell = paint('#8fd3f7', 0.5), cream = paint('#fff6ec', 0.4);
+  put(box(1.7, 0.16, 1.1, paint('#ffd9a8', 0.35), 0.07), 0, 0.09, 0, g);
+  put(box(1.34, 1.02, 0.34, shell, 0.16), 0, 1.0, -0.18, g); put(pill(0.12, 0.18, shell), 0, 0.32, -0.18, g);
+  const t = paper((c, w, h) => { c.fillStyle = '#123d2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#8dffb0'; c.font = '700 92px Fredoka'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('f j', w / 2, h / 2); }, 256, 192);
+  put(sheet(1.06, 0.76, t), 0, 1.02, 0.0, g);
+  put(box(1.36, 0.1, 0.48, cream, 0.05), 0, 0.24, 0.36, g, 0.14);
+  const caps = [ROSE, SUN, SKY, '#6fdc6a', LILAC];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) put(box(0.12, 0.07, 0.11, paint(caps[(r + i) % caps.length], 0.6), 0.025), -0.53 + i * 0.152, 0.33 - r * 0.018, 0.22 + r * 0.135, g, 0.14);
+});
+export const study = () => group((g) => { // Brain Grower: an owl on a stack of books
+  [['#5bb9ee', 1.5], ['#ffcf40', 1.34], ['#ff8fb3', 1.2]].forEach(([c, w], i) => { put(box(w, 0.2, 0.92, paint(c, 0.35), 0.05), 0, 0.11 + i * 0.21, 0, g, 0, i * 0.12 - 0.12); put(box(w - 0.1, 0.12, 0.05, paint('#fffdf4', 0.1), 0.02), 0, 0.11 + i * 0.21, 0.45, g, 0, i * 0.12 - 0.12); });
+  const coat = paint('#9a7bd8', 0.35), white = paint('#fff6ec', 0.3), dark = paint('#2b2148', 0.6), bill = paint('#ffb000', 0.4);
+  put(ball(0.5, coat), 0, 1.12, 0, g); put(ball(0.32, white), 0, 1.0, 0.24, g);
+  for (const x of [-0.19, 0.19]) { put(ball(0.19, white), x, 1.33, 0.36, g); put(ball(0.09, dark), x, 1.33, 0.53, g); put(cone(0.11, 0.26, coat), x * 1.7, 1.62, 0, g, 0, 0, -x * 1.6); put(ball(0.19, coat), x * 2.4, 1.03, 0, g); put(ball(0.08, bill), x * 0.8, 0.68, 0.24, g); }
+  put(cone(0.08, 0.17, bill), 0, 1.17, 0.54, g, Math.PI);
+});
 export const notebook = () => group((g) => { // "Dad, Can You..." on its own little stool
   put(turned([[0, 0], [0.66, 0.02], [0.72, 0.16], [0.72, 0.42], [0.62, 0.55], [0, 0.6]], paint('#ffb3cf', 0.08)), 0, 0, 0, g); put(ring(0.71, 0.03, gold()), 0, 0.3, 0, g, Math.PI / 2);
   const b = new THREE.Group(); put(b, 0, 0.98, 0.1, g, -0.62, 0, 0.07);

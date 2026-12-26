@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const source = process.env.APP_SOURCE || path.join(os.homedir(), 'family-web-app');
 const out = process.env.OUT || path.join(root, 'www');
 const lite = process.env.LITE === '1'; // fallback gift build: hide and seek plus reading
-const apps = (lite ? ['reading', 'hide-and-seek', 'spell', 'shared'] : ['reading', 'hide-and-seek', 'fidget-trade', 'coloring', 'slime-maker', 'book-maker', 'journal', 'chores', 'schedule', 'room', 'talk-practice', 'nova', 'spell', 'shared', 'shop/jokes.html']);
+const apps = (lite ? ['reading', 'hide-and-seek', 'spell', 'shared'] : ['reading', 'hide-and-seek', 'fidget-trade', 'coloring', 'slime-maker', 'book-maker', 'journal', 'chores', 'schedule', 'room', 'talk-practice', 'nova', 'spell', 'study', 'shared', 'shop/jokes.html']);
 // CHANNEL=1 adds her family channel. Without it not one built file changes.
 const channel = process.env.CHANNEL === '1';
 if (channel && lite) throw new Error('the small build has no channel');
@@ -73,13 +73,24 @@ async function walk(dir) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 // Only committed files: private data, downloads and tool environments stay behind.
-const tracked = execFileSync('git', ['-C', source, 'ls-files', '-z', '--', ...apps], { encoding: 'utf8' }).split('\0').filter(Boolean);
+// Some restricted runners return the completed Git output alongside EPERM. It is
+// still the exact tracked-file inventory, so use it rather than dropping the build.
+let trackedText;
+try { trackedText = execFileSync('git', ['-C', source, 'ls-files', '-z', '--', ...apps], { encoding: 'utf8' }); }
+catch (error) { if (typeof error.stdout !== 'string' || !error.stdout) throw error; trackedText = error.stdout; }
+const tracked = trackedText.split('\0').filter(Boolean);
 for (const file of tracked) {
   if (skip.test('/' + file) || /(^|\/)\./.test(file)) continue;
   await mkdir(path.dirname(path.join(out, file)), { recursive: true });
   await cp(path.join(source, file), path.join(out, file));
 }
 await cp(path.join(root, 'overlay'), out, { recursive: true });
+// The walk-around room uses the same shapes the bedroom pictures were painted from.
+await mkdir(path.join(out, 'room3d/art'), { recursive: true });
+for (const file of ['kit.js', 'models.js', 'layout.js']) {
+  const code = await readFile(path.join(root, 'scripts/room-art', file), 'utf8');
+  await writeFile(path.join(out, 'room3d/art', file), code.replaceAll('/overlay/hide3d/vendor/', '/hide3d/vendor/'));
+}
 if (channel) {
   await cp(path.join(root, 'channel/overlay'), out, { recursive: true });
   // The same code cuts an episode on the tablet and cleans it on the server.
@@ -94,6 +105,7 @@ if (lite) {
   await rm(path.join(out, 'blocks'), { recursive: true, force: true });
   await rm(path.join(out, 'shop'), { recursive: true, force: true });
   await rm(path.join(out, 'how-spell'), { recursive: true, force: true });
+  await rm(path.join(out, 'study'), { recursive: true, force: true });
   await rm(path.join(out, 'my-channel'), { recursive: true, force: true });
   const home = path.join(out, 'index.html');
   const page = await readFile(home, 'utf8');

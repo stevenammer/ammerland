@@ -45,7 +45,7 @@ test('every door leads to a page that is really in the app, and has a picture an
   assert.equal(new Set(DOORS.map((d) => d.name)).size, DOORS.length);
 });
 test('nothing that was on the old home screen has been lost', () => {
-  const before = ['reading', 'how-spell', 'hide3d', 'blocks', 'dress-to-impress', 'fidget-trade', 'coloring', 'slime-maker', 'book-maker', 'journal', 'chores', 'schedule', 'room', 'talk-practice', 'nova', 'decorate'];
+  const before = ['reading', 'typing', 'how-spell', 'hide3d', 'blocks', 'dress-to-impress', 'fidget-trade', 'coloring', 'slime-maker', 'book-maker', 'journal', 'chores', 'schedule', 'room', 'talk-practice', 'nova', 'decorate'];
   assert.deepEqual(before.filter((app) => !DOORS.some((d) => d.app === app)), []);
   const env = room(); env.tap('#t-toybox');
   assert.deepEqual([...env.doc.querySelectorAll('.door')].map((b) => b.dataset.name), DOORS.filter((d) => !d.when).map((d) => d.name));

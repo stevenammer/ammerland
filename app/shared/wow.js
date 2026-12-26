@@ -148,7 +148,7 @@
     return `data:image/svg+xml,${encodeURIComponent(all)}`;
   }
 
-  const HERO = ['how-spell', 'coloring', 'chores', 'room', 'schedule', 'nova', 'fidget-trade', 'slime-maker'];
+  const HERO = ['typing', 'how-spell', 'coloring', 'chores', 'room', 'schedule', 'nova', 'fidget-trade', 'slime-maker'];
   if (info && HERO.includes(app) && /\/(index\.html)?$/.test(location.pathname)) {
     addEventListener('DOMContentLoaded', () => {
       const [name, a, b, svg] = info;

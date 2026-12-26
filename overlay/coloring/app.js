@@ -6,6 +6,7 @@ import { $, el, button, ICON, wireTop, toast, ask } from '../squish3d/ui.js';
 import { SIZE, COLORS, BRUSHES, MIRRORS, WIDTHS, Stroke, brushOf, paperTexture } from './brushes.js';
 import { STAMPS, SHAPES, drawStamp, drawShape } from './stamps.js';
 import { Board } from './board.js';
+import { lines as photoLines } from './photo-lines.js';
 import { Store, MOST } from './store.js';
 import { D, TOOL, MIRROR } from './icons.js';
 
@@ -103,7 +104,17 @@ function ready() { closeWall(); paintTools(); paintStrip(); paintDock(); guides(
 function openWall(title, ...kids) { if (stroke) finish(); settle(); audio.sfx.tap(); const top = el('div', 'bar'), h = el('h2'); h.textContent = title; top.append(h, button('round no', ICON.no, 'Close', () => { audio.sfx.tap(); closeWall(); })); const body = el('div', 'body'); body.append(...kids); wall.replaceChildren(top, body); wall.hidden = false; }
 function closeWall() { wall.hidden = true; wall.replaceChildren(); }
 const frame = (src, label, go) => { const b = button('frame', '', label, go), i = new Image(); i.alt = ''; i.src = src; b.append(i); return b; };
-function showPages() { snap(); const grid = el('div', 'grid'), mine = store.list(); for (const p of pages) { const was = mine.find((i) => i.page === p.id), src = (was && store.pic(was.id)) || 'data:image/svg+xml,' + encodeURIComponent(p.svg), b = frame(src, p.title, () => { audio.sfx.pop(); was ? openWork(was.id) : openNew(p.id); }), n = el('span'); n.textContent = p.title; b.classList.add('sheet'); b.append(n); grid.append(b); } openWall('Pictures to color', grid); }
+function showPages() { snap(); const grid = el('div', 'grid'), mine = store.list(); const photo = button('photo-sheet', '<span>Color my photo</span>', 'Color my photo', choosePhoto); photo.type = 'button'; grid.append(photo); for (const p of pages) { const was = mine.find((i) => i.page === p.id), src = (was && store.pic(was.id)) || 'data:image/svg+xml,' + encodeURIComponent(p.svg), b = frame(src, p.title, () => { audio.sfx.pop(); was ? openWork(was.id) : openNew(p.id); }), n = el('span'); n.textContent = p.title; b.classList.add('sheet'); b.append(n); grid.append(b); } openWall('Pictures to color', grid); }
+function choosePhoto() {
+  if (store.full()) { toast(`Your gallery holds ${MOST}. Let one go to make room.`, 2800); showGallery(); return; }
+  const pick = $('#photo-input'); pick.value = '';
+  pick.onchange = async () => { const file = pick.files?.[0]; if (!file) return; const src = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(file); }); if (!src) { toast('That photo did not open. Try another one.'); return; }
+    const img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); if (!img) { toast('That photo did not open. Try another one.'); return; }
+    const longest = Math.max(img.naturalWidth, img.naturalHeight), scale = Math.min(1, 1600 / longest), w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale)), source = document.createElement('canvas'); source.width = w; source.height = h; const x = source.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const art = document.createElement('canvas'); art.width = art.height = SIZE; const ax = art.getContext('2d'); ax.imageSmoothingQuality = 'high'; ax.drawImage(source, 0, 0, SIZE, SIZE); const data = ax.getImageData(0, 0, SIZE, SIZE); data.data.set(photoLines(data.data, SIZE, SIZE)); ax.putImageData(data, 0, 0); const photoId = store.makePhoto(art.toDataURL('image/png'));
+    if (!photoId) { toast('There is not enough room for that photo. Your other drawings are safe.', 3600); return; }
+    audio.sfx.pop(); await openWork(photoId); closeWall();
+  }; pick.click();
+}
 let painting = 0;
 function showGallery() {
   snap(); const grid = el('div', 'grid'), list = store.list(), turn = ++painting, hung = store.poster()?.id, missing = [];

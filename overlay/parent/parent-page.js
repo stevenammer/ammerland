@@ -15,6 +15,29 @@ const trustClock = () => {
 };
 // Blank takes the name away again.
 const named = (typed) => { if (typed.trim()) localStorage.setItem('kid.name', typed.trim()); else if (localStorage.getItem('kid.name') != null) localStorage.removeItem('kid.name'); };
+const plain = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+function typingProgress() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('kid.typing.v1')) || {}; } catch (e) {}
+  const rounds = Number.isFinite(saved.rounds) && saved.rounds > 0 ? Math.floor(saved.rounds) : 0;
+  const lessons = new Set();
+  const known = new Set((window.Typing?.LESSONS || []).map((lesson) => lesson.id));
+  for (const [tag, done] of Object.entries(plain(saved.passed) ? saved.passed : {})) if (done) {
+    const id = tag.slice(tag.indexOf('.') + 1); if (!known.size || known.has(id)) lessons.add(id);
+  }
+  for (const [tag, best] of Object.entries(plain(saved.best) ? saved.best : {})) if (Number(best) >= 90) {
+    const id = tag.slice(tag.indexOf('.') + 1); if (!known.size || known.has(id)) lessons.add(id);
+  }
+  const tricky = (mode) => Object.entries(plain(saved[mode]) ? saved[mode] : {})
+    .filter(([, score]) => plain(score) && Number(score.tries) > 0)
+    .map(([key, score]) => ({ key, tries: Number(score.tries), accuracy: Math.round(100 * Math.max(0, Number(score.hits) || 0) / Number(score.tries)) }))
+    .sort((a, b) => a.accuracy - b.accuracy || b.tries - a.tries || a.key.localeCompare(b.key)).slice(0, 3)
+    .map(({ key, accuracy }) => `${key} (${accuracy}% right)`).join(', ') || 'No keys yet.';
+  $('typing-rounds').textContent = `${rounds} ${rounds === 1 ? 'round' : 'rounds'} typed.`;
+  $('typing-lessons').textContent = `${lessons.size} ${lessons.size === 1 ? 'lesson' : 'lessons'} passed.`;
+  $('typing-keys').textContent = `Typed on a keyboard, trickiest: ${tricky('keys')}`;
+  $('typing-touch').textContent = `Tapped on the screen, trickiest: ${tricky('touch')}`;
+}
 function door() {
   open = false;
   chosen = null;
@@ -56,6 +79,7 @@ $('gate').onsubmit = async (event) => {
   open = true;
   sessionStorage.setItem('parent.ok', Date.now() + 180000);
   $('gate').hidden = true; $('limits').hidden = false;
+  typingProgress();
   await look();
 };
 $('limits').onsubmit = (event) => {

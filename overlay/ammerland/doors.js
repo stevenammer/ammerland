@@ -14,6 +14,8 @@
     { app: 'book-maker', thing: 'desk', href: '/book-maker/index.html' },
     { app: 'coloring', thing: 'easel', href: '/coloring/index.html' },
     { app: 'how-spell', thing: 'letters', href: '/how-spell/index.html' },
+    { app: 'typing', thing: 'typer', href: '/typing/index.html' },
+    { app: 'study', thing: 'study', href: '/study/index.html' },
     { app: 'nova', thing: 'pup', href: '/nova/index.html' },
     { app: 'journal', thing: 'diary', href: '/journal/index.html' },
     { app: 'shop', cut: 'chest', idle: true, href: '/shop/index.html' }, // looking in the shop isn't playing: no quest star

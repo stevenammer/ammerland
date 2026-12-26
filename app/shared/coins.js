@@ -20,6 +20,7 @@
     { id: 'slimes', word: 'slime', key: 'kids_slime_maker_v1', of: size, pays: 3 },
     { id: 'pages', word: 'coloring page', key: 'coloring.pages.v1', of: size, pays: 3 },
     { id: 'words', word: 'spelling word', key: 'kid.spell.words.v1', of: size, pays: 1 },
+    { id: 'typing', word: 'typing star', key: 'kid.typing.v1', of: (s) => num(s.stars), pays: 2 },
     { id: 'chests', word: 'quest sticker', key: 'wow.stickers', of: size, pays: 5 },
   ];
 

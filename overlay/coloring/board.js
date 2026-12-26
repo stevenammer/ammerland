@@ -8,10 +8,10 @@ export const weight = (op) => (op.b === 'fill' ? 4 : 1 + ((op.m || 1) > 4 ? 1 : 
 
 export class Board {
   constructor(pages) { this.pages = pages; [this.paint, this.x] = sheet(); [this.live, this.lx] = sheet(); [this.lines, this.nx] = sheet(); [this.under, this.ux] = sheet(); this.ops = []; this.undone = []; this.before = []; this.from = 0; this.n = 0; this.walls = null; }
-  async open({ page, base, from, ops }) {
-    const p = page && this.pages.find((q) => q.id === page), img = base ? await load(base) : null; this.page = page; this.ops = [...ops]; this.from = from; this.undone = []; this.before = []; this.walls = null;
+  async open({ page, lineArt, base, from, ops }) {
+    const p = page && this.pages.find((q) => q.id === page), img = base ? await load(base) : null, art = p ? await load('data:image/svg+xml,' + encodeURIComponent(p.svg)) : (lineArt ? await load(lineArt) : null); this.page = page; this.lineArt = lineArt || null; this.ops = [...ops]; this.from = from; this.undone = []; this.before = []; this.walls = null;
     for (const c of [this.x, this.lx, this.nx, this.ux]) c.clearRect(0, 0, SIZE, SIZE);
-    if (p) { const art = await load('data:image/svg+xml,' + encodeURIComponent(p.svg)); if (art) this.outline(art); }
+    if (art) this.outline(art);
     if (img) this.ux.drawImage(img, 0, 0, SIZE, SIZE); this.redraw();
   }
   // The drawing's dark lines on their own, and the walls that keep paint inside them.

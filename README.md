@@ -1,8 +1,10 @@
 # Ammerland
 
-A dad's Christmas present: an offline Android app for a kid, built over about three days with Claude agents. Dress up, a block world, painted hide and seek, slime, squishies to collect and trade, reading, spelling and a room to make their own.
+A dad's Christmas present: an offline Android app for a kid, built over about three days with Claude agents. A walkable 3D room, typing lessons and typing games, study decks, photo-to-coloring-page, dress up, a block world, painted hide and seek, slime, squishies to collect and trade, reading, spelling and a room to make their own.
 
 No ads, no strangers, no internet permission. A grown-up PIN sets play time.
+
+The newest features (3D room, typing, study decks, photo coloring) pass the builder tests but haven't been tried on a tablet yet.
 
 ## Run it
     cd app && python3 -m http.server 8000

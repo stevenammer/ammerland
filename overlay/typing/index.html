@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Academy</title>
+<style>
+@font-face{font-family:Fredoka;src:url(/shared/fonts/fredoka.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}
+body{margin:0;padding:0 2.6vw 30px;font-family:Fredoka,system-ui,sans-serif;color:#2b2148;background:#e4f3ff}
+button{font-family:inherit;font-weight:700;color:#2b2148;border:0;border-radius:18px;cursor:pointer;background:#fff;box-shadow:0 5px 0 #0002;min-height:52px;min-width:44px}
+button:active{transform:scale(.96)}
+[hidden]{display:none!important}
+main{max-width:860px;margin:0 auto;text-align:center}
+h1,h2{margin:12px 0 8px;font-size:clamp(22px,4vw,30px)}
+#academy button{color:#2b2148}
+.card{background:#fff;border-radius:26px;padding:14px;margin:12px 0;border:5px solid #2f8fd8}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.games button{min-height:120px;font-size:clamp(18px,3.6vw,26px)}
+.games i{display:block;font-style:normal;font-size:clamp(40px,8vw,60px)}
+.games button.on{outline:6px solid #ffb000}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.pick button{padding:6px 14px;font-size:18px}
+.pick button.on{background:#ffd21f}
+.pick small{display:block;font-size:13px;font-weight:500;color:#5b5075}
+.go{min-height:74px;padding:0 44px;font-size:30px;background:#1f7a45}
+#academy .go{color:#fff}
+#line{font-size:clamp(34px,7vw,58px);font-weight:700;letter-spacing:2px;white-space:pre-wrap;min-height:1.5em}
+#line b{color:#1f7a45}#line u{text-decoration:none;background:#ffd21f;border-radius:10px;padding:0 4px}#line s{text-decoration:none;color:#8b83a8}
+#line u.miss{background:#ffb3c6}
+#tip{min-height:26px;font-size:clamp(17px,3.6vw,22px);font-weight:700}
+#finger{display:inline-block;min-height:28px;margin:2px 0 6px;padding:3px 14px;border-radius:999px;background:#e7ddff;color:#4a2f96;font-size:18px;font-weight:700}
+#count{color:#5b5075}
+#keys{margin:8px 0;touch-action:manipulation}
+.row{display:flex;justify-content:center;gap:clamp(3px,.8vw,8px);margin:clamp(3px,.8vw,8px) 0}
+#keys button{flex:1;max-width:72px;min-width:0;padding:0;height:clamp(48px,8vw,68px);font-size:clamp(20px,4vw,32px)}
+#keys button.wide{max-width:320px;flex:4;font-size:18px}
+#keys button.hand-l{background:#fde7f0}#keys button.hand-r{background:#e3f6e8}
+#keys button.bump{box-shadow:0 5px 0 #0002,inset 0 -7px 0 -3px #2b2148}
+#keys button.next{background:#ffd21f;outline:4px solid #e08a00}
+#keys.pad{max-width:330px;margin-left:auto;margin-right:auto}
+#keys.pad button{max-width:none;height:clamp(58px,10vw,76px)}
+#belt{position:relative;height:150px;border-radius:22px;background:repeating-linear-gradient(90deg,#4a4560 0 34px,#3b374f 34px 40px);overflow:hidden}
+#item{position:absolute;bottom:14px;left:8%;font-size:88px;line-height:1;transition:transform .3s}
+#tag{position:absolute;right:14px;top:14px;padding:6px 16px;border-radius:14px;background:#fff6cc;font-size:clamp(30px,7vw,48px);font-weight:700}
+#item.bag{animation:bag .5s forwards}#item.splat{animation:splat .5s}
+@keyframes bag{to{transform:translate(60vw,30px) scale(.3) rotate(30deg);opacity:0}}
+@keyframes splat{40%{transform:scale(1.4,.5)}}
+#register{margin:10px auto;max-width:330px;min-height:70px;border-radius:18px;background:#123d2a;color:#8dffb0;font-size:46px;font-weight:700;line-height:70px}
+#score{font-size:20px}
+.road{position:relative;height:64px;margin:8px 0;border-radius:18px;background:#4a4560;border-bottom:6px dashed #ffd21f}
+.road span{position:absolute;left:0;top:6px;font-size:42px;transition:left .25s}
+.road em{position:absolute;right:8px;top:8px;font-size:40px;font-style:normal}
+#splat{position:fixed;left:50%;top:30%;font-size:120px;pointer-events:none;animation:fade 1s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(60px)}}
+#receipt{font-size:20px;text-align:left;max-width:340px;margin:8px auto}#receipt div{display:flex;justify-content:space-between}
+@media(max-width:560px){.games{gap:8px}.games button{min-height:96px}#item{font-size:66px}}
+#keys button{min-width:0!important}
+/* While playing, the header steps aside so the keys fit a sideways tablet. */
+body.playing .wow-hero{display:none}
+body.playing #quit{min-height:44px}
+body.playing #play{padding-top:6px}
+@media(max-height:850px){#belt{height:104px}#item{font-size:62px}#register{margin:6px auto;min-height:52px;line-height:52px;font-size:34px}#keys button,#keys.pad button{height:52px}.row{margin:5px 0}.road{height:50px}.road span,.road em{font-size:32px}#line{font-size:40px}#words{margin:6px 0;padding:8px}}
+@media(max-width:560px){body .wow-hero b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="academy">
+<a class="back" href="/index.html">Home</a>
+<h1>Typing Academy</h1>
+<section id="menu">
+<div class="games">
+<button type="button" data-game="lesson"><i>⌨️</i>Lessons</button>
+<button type="button" data-game="store"><i>🛒</i>Grocery Checkout</button>
+<button type="button" data-game="race"><i>🏎️</i>Floofers Race</button>
+</div>
+<div class="card">
+<div id="pick" class="pick"></div>
+<div id="extra" class="pick"></div>
+<button type="button" id="start" class="go">Go!</button>
+<p id="about"></p>
+</div>
+<p id="mine"></p>
+</section>
+<section id="play" hidden>
+<div class="pick"><button type="button" id="quit">⬅ Back</button></div>
+<div id="store" hidden><div id="belt"><div id="item"></div><div id="tag"></div></div><div id="register" aria-label="What you typed"></div><div id="score"></div></div>
+<div id="race" hidden><div class="road"><span id="car">🚗</span><em>🏁</em></div><div class="road" id="other"><span id="rival">🦎</span><em>🏁</em></div></div>
+<div id="words" class="card" hidden><div id="count"></div><div id="line" aria-live="polite"></div></div>
+<div id="finger" aria-live="polite"></div>
+<div id="tip" role="status"></div>
+<div id="keys"></div>
+</section>
+<section id="done" class="card" hidden><h2 id="cheer"></h2><div id="receipt"></div><p id="result"></p><div class="pick"><button type="button" id="again" class="go">Again</button><button type="button" id="back">Pick another</button></div></section>
+</main>
+<script src="/typing/engine.js"></script>
+<script src="/typing/page.js"></script>
+</body></html>

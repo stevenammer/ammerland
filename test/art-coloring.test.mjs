@@ -47,6 +47,11 @@ test('her wall shows the newest finished look, unless she hung one herself', () 
   const s = store(), a = new Store(s); a.picture('a', 'data:image/jpeg;base64,A'); a.picture('b', 'data:image/jpeg;base64,B'); const p = JSON.parse(s.getItem(POSTER)); assert.equal(p.img, 'data:image/jpeg;base64,B'); assert.equal(p.w, 400);
   a.hang('a', a.pic('a')); a.picture('b', 'data:image/jpeg;base64,C'); assert.equal(a.poster().id, 'a'); a.picture('a', 'data:image/jpeg;base64,D'); assert.equal(a.poster().img, 'data:image/jpeg;base64,D'); assert.ok(a.poster().pinned);
 });
+test('a generated photo outline stays local and a full save leaves the gallery alone', () => {
+  const art = 'data:image/png;base64,PHOTO', s = store(), a = new Store(s), id = a.makePhoto(art);
+  assert.ok(id); assert.equal(a.load(id).lineArt, art); a.work(id, null, 0, [line(1)]); assert.equal(a.load(id).lineArt, art);
+  const before = s.getItem(GALLERY), full = store({ [GALLERY]: before }); full.setItem = (k, v) => { if (k === GALLERY) throw new Error('full'); full.m.set(k, String(v)); }; const b = new Store(full); assert.equal(b.makePhoto(art), null); assert.equal(full.getItem(GALLERY), before);
+});
 test('odd marks are left out', () => { for (const o of [null, {}, { b: 'crayon' }, { ...line(1), p: [1] }, { ...line(1), c: 'red' }, { ...line(1), b: 'laser' }, { ...line(1), m: 999 }, { b: 'stamp', k: 'tank', c: '#ffffff', w: 9, p: [1, 1] }]) assert.equal(!!goodOp(o), false); assert.ok(goodOp(line(1)) && goodOp({ b: 'clear' })); assert.deepEqual(fromFree('x'), []); });
 test('mirrors keep the middle still, and just drawing draws once', () => { assert.equal(mirrors(1).length, 1); for (const m of [4, 6, 8, 12]) { const all = mirrors(m); assert.equal(all.length, m * 2); for (const [a, b, c, d, e, f] of all) { const h = SIZE / 2; assert.ok(Math.abs(a * h + c * h + e - h) < 1e-6 && Math.abs(b * h + d * h + f - h) < 1e-6); } } });
 test('colors and tools have their own names', () => { assert.equal(new Set(COLORS.map((c) => c[1])).size, COLORS.length); assert.equal(new Set(BRUSHES.map((b) => b.id)).size, BRUSHES.length); assert.ok(MOST >= 20 && LIVE && key('work', 'a') === 'coloring.work.a.v1'); });

@@ -33,6 +33,20 @@ test('leaving the app forgets a half-chosen PIN', async () => {
   assert.equal(env.get('parent.pin'), null);
 });
 
+test('Typing Academy progress is read separately for typed and tapped keys', async () => {
+  const env = parentPage({ 'kid.typing.v1': JSON.stringify({
+    rounds: 12,
+    passed: { 'keys.fj': true, 'touch.dk': true },
+    keys: { f: { tries: 10, hits: 4 }, j: { tries: 5, hits: 5 } },
+    touch: { d: { tries: 8, hits: 1 }, k: { tries: 4, hits: 4 } },
+  }) });
+  await env.create('1234');
+  assert.equal(env.$('typing-rounds').textContent, '12 rounds typed.');
+  assert.equal(env.$('typing-lessons').textContent, '2 lessons passed.');
+  assert.match(env.$('typing-keys').textContent, /trickiest: f \(40% right\)/);
+  assert.match(env.$('typing-touch').textContent, /trickiest: d \(13% right\)/);
+});
+
 // ---------- make it new ----------
 function device(files = new Map()) {
   const d = { files, fail: () => false };

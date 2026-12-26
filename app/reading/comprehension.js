@@ -42,7 +42,7 @@ if (mount) {
       const button = element("button", label); button.type = "button"; button.disabled = direction < 0 ? record.index === 0 : record.index === prompts.length - 1; button.style.cssText = "min-height:44px;padding:10px;border:2px solid #177e76;border-radius:12px;background:white;color:#10645e"; button.onclick = () => { if (!persist()) { status.textContent = "Couldn't save. Copy your words before moving on."; return; } record.index += direction; draw(); }; controls.append(button);
     }
     const stop = element("button", "Not now"); stop.type = "button"; stop.style.cssText = "min-height:44px;padding:10px;border:0;border-radius:12px;background:#efe8fb;color:#6546a2"; stop.onclick = () => { if (!persist()) { status.textContent = "Couldn't save. Copy your words before closing."; return; } document.getElementById("comprehension-panel").open = false; }; controls.append(stop);
-    const practice = element("a", "Try a short story example in Study"); practice.href = "/study/?deck=grade3-story-problem"; practice.style.cssText = "display:block;margin:12px 0;min-height:44px;color:#10645e";
+    const practice = element("a", "Try a short story example in Study"); practice.href = "/study/index.html?deck=grade3-story-problem"; practice.style.cssText = "display:block;margin:12px 0;min-height:44px;color:#10645e";
     mount.replaceChildren(element("p", "Pick the kind of text. Use your own words, and reread whenever you want. More than one answer can be supported by details."), chooser, element("small", `Thought ${record.index + 1} of ${prompts.length}`), prompt, hint, answer, status, controls, practice);
   }
   draw();

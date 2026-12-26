@@ -160,6 +160,7 @@
       ['Slimes', size(get('kids_slime_maker_v1'))],
       ['Block worlds', size(keys.filter((k) => /^blocks\.v1\.(?!friends$)/.test(k)))],
       ['Journal pages', size(get('kid.journal.entries.v1'))],
+      ['Typing rounds', Math.floor(Number((get('kid.typing.v1') || {}).rounds) || 0)],
       ['Books read', size((get('kid.reading.state.v1') || {}).readIds)],
       ['Ammer Bucks', Math.floor(Number((get('kid.coins.v1') || {}).balance) || 0)],
       ['Treasures', size((get('kid.unlocks.v1') || {}).items)],

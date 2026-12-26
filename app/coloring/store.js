@@ -30,10 +30,19 @@ export class Store {
   load(id) {
     const w = parse(this.get(key('work', id))) || {}, b = parse(this.get(key('base', id))), from = num(w.from) ? w.from : 0; let ops = Array.isArray(w.ops) ? w.ops : [], at = from, base = null;
     if (plain(b) && num(b.n) && typeof b.img === 'string' && b.img.startsWith('data:image/')) { base = b.img; if (b.n > from) { ops = ops.slice(b.n - from); at = b.n; } }
-    const l = parse(this.get(LIVE)); if (plain(l) && l.id === id && l.n === at + ops.length && goodOp(l.op)) { ops = [...ops, l.op]; this.work(id, w.page ?? this.item(id)?.page ?? null, at, ops); }
-    return { page: w.page ?? this.item(id)?.page ?? null, base, from: at, ops: ops.filter(goodOp) };
+    const page = w.page ?? this.item(id)?.page ?? null, lineArt = typeof w.lineArt === 'string' && w.lineArt.startsWith('data:image/') ? w.lineArt : null;
+    const l = parse(this.get(LIVE)); if (plain(l) && l.id === id && l.n === at + ops.length && goodOp(l.op)) { ops = [...ops, l.op]; this.work(id, page, at, ops, lineArt); }
+    return { page, lineArt, base, from: at, ops: ops.filter(goodOp) };
   }
-  work(id, page, from, ops) { return this.put(key('work', id), { v: 1, page, from, ops }); }
+  work(id, page, from, ops, lineArt = undefined) { const old = parse(this.get(key('work', id))); const art = lineArt === undefined && plain(old) ? old.lineArt : lineArt; return this.put(key('work', id), { v: 1, page, ...(typeof art === 'string' && art.startsWith('data:image/') ? { lineArt: art } : {}), from, ops }); }
+  makePhoto(lineArt) {
+    if (this.full() || typeof lineArt !== 'string' || !lineArt.startsWith('data:image/')) return null;
+    let id = this.now().toString(36); while (this.item(id)) id += 'x';
+    if (!this.work(id, null, 0, [], lineArt)) return null;
+    const next = { ...this.g, items: [...this.g.items, { id, page: null, at: this.now() }], current: id };
+    if (!this.put(GALLERY, next)) { try { this.storage.removeItem(key('work', id)); } catch (e) { /* harmless orphan, never a changed gallery */ } return null; }
+    this.g = next; return id;
+  }
   base(id, n, img) { return this.put(key('base', id), { n, img }); }
   live(id, n, op) { return this.put(LIVE, op ? { id, n, op } : {}); }
   touch(id) { const i = this.item(id); if (i) { i.at = this.now(); this.g.current = id; this.save(); } }
